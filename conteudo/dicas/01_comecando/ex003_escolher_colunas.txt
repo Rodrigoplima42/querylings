@@ -1,0 +1,5 @@
+O * traz colunas demais.
+~
+Troque o * pelos nomes das duas colunas, com uma vírgula entre eles.
+~
+A linha certa é: SELECT nome, preco FROM produtos;

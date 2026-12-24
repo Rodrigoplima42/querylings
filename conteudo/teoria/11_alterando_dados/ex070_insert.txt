@@ -1,0 +1,26 @@
+Cada valor na sua coluna
+
+O INSERT casa duas listas pela posição: o primeiro valor vai para a primeira
+coluna citada, e assim por diante. A ordem das colunas é você quem escolhe,
+desde que a dos valores seja a mesma.
+
+    -- pets (nome, especie, idade)
+    --   Mel | gato | 3
+    INSERT INTO pets (especie, nome) VALUES ('cão', 'Bob');
+    SELECT * FROM pets;
+    -- Mel | gato | 3
+    -- Bob | cão | NULL
+
+O banco confere a quantidade de valores, mas não o sentido deles. Dois
+textos trocados de lugar são gravados sem reclamação, e você só descobre ao
+olhar a tabela.
+
+Dá para omitir a lista de colunas. Nesse caso, é preciso dar um valor para
+todas, na ordem da criação:
+
+    INSERT INTO pets VALUES ('Tom');
+    -- erro: table pets has 3 columns but 1 values were supplied
+
+Onde se erra: usar essa forma curta em um programa. No dia em que a tabela
+ganhar uma coluna, todos esses comandos param de funcionar. Com os nomes,
+eles continuam valendo, e quem lê sabe o que é cada valor.

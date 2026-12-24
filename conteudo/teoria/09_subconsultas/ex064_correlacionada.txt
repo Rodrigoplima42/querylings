@@ -1,0 +1,27 @@
+Uma pergunta para cada linha
+
+As subconsultas até aqui davam a mesma resposta para todas as linhas. Se a
+de dentro cita uma coluna da de fora, a resposta passa a depender da linha
+que está sendo olhada. Ela se chama subconsulta correlacionada.
+
+    -- provas (turma, aluno, nota)
+    --   A | Lia | 9
+    --   A | Rui | 5
+    --   B | Bia | 6
+    --   B | Teo | 4
+    SELECT aluno, nota FROM provas p
+    WHERE nota > (SELECT AVG(nota) FROM provas WHERE turma = p.turma);
+    -- Lia | 9
+    -- Bia | 6
+
+Para Lia, a média é a da turma A, 7. Para Bia, a da turma B, 5. Com a média
+geral, que é 6, Bia ficaria de fora.
+
+O apelido faz falta aqui. Dentro dos parênteses, turma sozinha é a da tabela
+de dentro, e p.turma, a da linha de fora.
+
+Em princípio, a consulta de dentro roda uma vez para cada linha. Em tabelas
+grandes, um índice na coluna comparada muda tudo.
+
+Onde se erra: esquecer o apelido e escrever turma = turma. A comparação é da
+coluna com ela mesma, sempre verdadeira, e a média volta a ser a geral.

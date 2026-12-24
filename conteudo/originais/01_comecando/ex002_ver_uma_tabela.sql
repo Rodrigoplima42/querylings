@@ -1,0 +1,24 @@
+-- Exercício 2: Tudo o que há em uma tabela
+--
+-- Os dados ficam em tabelas: cada linha é uma coisa, e cada coluna, uma
+-- característica dela. O FROM diz de qual tabela eles vêm, e o * quer dizer
+-- "todas as colunas".
+--
+-- Aperte b no querylings para ver todas as tabelas do exercício.
+--
+-- Mostre todas as colunas da tabela clientes.
+--
+-- Banco: loja
+--   clientes (id, nome, cidade, email)
+--
+-- Resultado esperado:
+--   id | nome  | cidade   | email
+--   ---|-------|----------|------------------
+--   1  | Ana   | Recife   | ana@exemplo.com
+--   2  | Bruno | Curitiba | NULL
+--   3  | Carla | Recife   | carla@exemplo.com
+--   4  | Davi  | Manaus   | NULL
+--   5  | Elisa | Belém    | elisa@exemplo.com
+--   6  | Fábio | Curitiba | fabio@exemplo.com
+
+SELECT * FROM cliente;

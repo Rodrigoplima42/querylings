@@ -1,0 +1,23 @@
+Por que o texto precisa de aspas
+
+Em uma condição, há de tudo misturado: nomes de colunas, números, textos e
+palavras do SQL. O banco separa pelo jeito de escrever. Uma palavra solta é
+um nome. Um número é um número. O que está entre aspas simples é um texto.
+
+    -- filmes (titulo, diretor)
+    --   Maré  | Rui
+    --   Duna  | Bia
+    SELECT titulo FROM filmes WHERE diretor = Bia;
+    -- erro: no such column: Bia
+    SELECT titulo FROM filmes WHERE diretor = 'Bia';
+    -- Duna
+
+Isso não é teimosia. Uma coluna pode ser comparada com outra, como em
+entrega > prazo, e as aspas são o que diferencia os dois casos.
+
+Um texto entre aspas nunca é traduzido nem ajustado: espaços, acentos e
+maiúsculas contam. 'bia' e 'Bia' são textos diferentes.
+
+Onde se erra: pôr aspas em volta do nome da coluna. Em 'diretor' = 'Bia', o
+banco compara duas palavras, que nunca são iguais, e o resultado vem vazio
+sem nenhum aviso.

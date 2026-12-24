@@ -1,0 +1,5 @@
+Todas as linhas mostram o total do fim.
+~
+O banco precisa saber em que ordem ir somando.
+~
+A conta fica: SUM(valor) OVER (ORDER BY dia) AS acumulado

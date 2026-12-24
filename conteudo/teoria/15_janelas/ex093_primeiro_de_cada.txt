@@ -1,0 +1,28 @@
+Filtrando pelo resultado da janela
+
+As janelas são calculadas depois do WHERE, do GROUP BY e do HAVING. Nem
+poderia ser diferente: elas precisam saber quais linhas ficaram. Por isso o
+WHERE não pode perguntar por elas.
+
+    -- provas (turma, aluno, nota)
+    --   A | Lia | 9
+    --   A | Rui | 5
+    --   B | Bia | 6
+    SELECT aluno FROM provas WHERE RANK() OVER (ORDER BY nota) = 1;
+    -- erro: misuse of window function RANK()
+
+A saída é fazer em duas etapas. A de dentro calcula, e para a de fora o
+número já é uma coluna como outra qualquer:
+
+    SELECT aluno, nota FROM (
+        SELECT aluno, nota, RANK() OVER (ORDER BY nota DESC) AS lugar
+        FROM provas
+    ) t WHERE lugar <= 2;
+    -- Lia | 9
+    -- Bia | 6
+
+Com um PARTITION BY na janela, a contagem recomeça em cada grupo, e o mesmo
+filtro dá os melhores de cada um. É uma das receitas mais usadas do SQL.
+
+Onde se erra: tentar isso com GROUP BY e MAX. O maior valor sai certo, mas
+as outras colunas da linha dele se perdem, ou vêm de outra linha.

@@ -1,0 +1,26 @@
+Contando os diferentes
+
+O DISTINCT também pode ir dentro de uma agregação. Nesse caso, ele tira os
+valores repetidos antes de a função trabalhar.
+
+    -- visitas (pessoa, dia)
+    --   Lia | 1
+    --   Rui | 1
+    --   Lia | 2
+    --   Lia | 3
+    SELECT COUNT(*), COUNT(pessoa), COUNT(DISTINCT pessoa) FROM visitas;
+    -- 4 | 4 | 2
+
+São três perguntas diferentes: quantas visitas, quantas com a pessoa
+informada e quantas pessoas. É a mesma diferença entre "acessos" e
+"visitantes" de um site.
+
+O NULL continua de fora: "não se sabe quem" não conta como mais uma pessoa.
+
+Junto com o GROUP BY, a contagem é feita dentro de cada grupo. A soma dos
+grupos pode passar do total, e está certo: quem veio em dois dias é contado
+em cada um deles.
+
+Onde se erra: SUM(DISTINCT preco). Dois produtos diferentes com o mesmo
+preço viram um só, e a soma sai menor. Fora do COUNT, o DISTINCT raramente é
+o que se quer.

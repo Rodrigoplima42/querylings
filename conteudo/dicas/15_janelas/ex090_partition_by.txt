@@ -1,0 +1,5 @@
+Todos estão sendo comparados com Sônia, até quem não é da TI.
+~
+Os parênteses do OVER estão vazios. Diga por qual coluna separar.
+~
+A conta fica: MAX(salario) OVER (PARTITION BY departamento_id)

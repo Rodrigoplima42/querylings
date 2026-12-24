@@ -1,0 +1,5 @@
+Eram duas vendas, e veio uma linha só.
+~
+Transforme o SUM em uma função de janela.
+~
+A conta fica: SUM(valor) OVER () AS total_do_dia

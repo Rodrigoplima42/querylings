@@ -1,0 +1,5 @@
+Falta Cartas sem Nome.
+~
+A tabela da esquerda já é livros. Só falta o tipo certo de JOIN.
+~
+Troque JOIN por LEFT JOIN.

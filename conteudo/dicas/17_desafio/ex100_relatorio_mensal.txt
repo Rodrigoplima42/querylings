@@ -1,0 +1,11 @@
+Resolva uma coluna por vez, e salve a cada passo para ver o que mudou. Comece pelo GROUP BY:
+são linhas por mês, e não por pedido.
+~
+O mês com o ano é STRFTIME('%Y-%m', p.data). Os cancelados saem com um WHERE antes do GROUP BY.
+~
+Para não contar um pedido duas vezes: COUNT(DISTINCT p.id). O valor de um item é
+i.quantidade * i.preco, somado com SUM.
+~
+A linha de antes, em um resultado ordenado por mês, é LAG(faturamento) OVER (ORDER BY mes).
+~
+A última coluna é: faturamento - LAG(faturamento) OVER (ORDER BY mes) AS diferenca

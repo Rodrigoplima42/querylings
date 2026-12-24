@@ -1,0 +1,29 @@
+A conta das páginas
+
+O OFFSET diz quantas linhas pular, e não em qual página você está. A conta
+é: página menos 1, vezes o tamanho da página. Com 10 por página, a primeira
+pula 0, a segunda pula 10, e a terceira, 20.
+
+    -- letras (letra)
+    --   a
+    --   b
+    --   c
+    --   d
+    --   e
+    SELECT letra FROM letras ORDER BY letra LIMIT 2 OFFSET 2;
+    -- c
+    -- d
+    SELECT letra FROM letras ORDER BY letra LIMIT 2 OFFSET 4;
+    -- e
+
+A última página pode vir incompleta, e depois dela o resultado é vazio.
+
+A ordem precisa ser sempre a mesma, e sem empates. Se ela mudar entre um
+pedido e outro, uma linha pode aparecer em duas páginas e outra, em nenhuma.
+
+Para pular um milhão de linhas, o banco ainda precisa passar por elas. Sites
+grandes evitam isso guardando o último item visto e pedindo "os próximos
+depois dele".
+
+Onde se erra: pular uma linha a menos, contando a partir de 1. O resultado
+repete a última linha da página anterior.

@@ -1,0 +1,26 @@
+O que o COUNT conta
+
+O COUNT com uma expressão entre parênteses conta em quantas linhas ela não é
+NULL. O valor em si não importa: 0 e texto vazio também contam.
+
+    -- fichas (nome, telefone)
+    --   Lia | 90000-0001
+    --   Rui | NULL
+    --   Bia |
+    SELECT COUNT(*), COUNT(telefone) FROM fichas;
+    -- 3 | 2
+
+Bia tem um texto vazio, que é um valor, e por isso foi contada. Rui não tem
+nada.
+
+A diferença entre os dois números é, então, a quantidade de linhas em que
+falta aquele dado. É um jeito rápido de medir a qualidade de uma tabela.
+
+Dá para contar por uma condição também. Um CASE sem ELSE devolve NULL quando
+ela é falsa, e o COUNT ignora essas linhas:
+
+    SELECT COUNT(CASE WHEN nome > 'M' THEN 1 END) FROM fichas;   -- 1
+
+Onde se erra: achar que COUNT(coluna) conta valores diferentes. Ele conta
+também os repetidos. Para os diferentes, há o COUNT(DISTINCT), alguns
+exercícios adiante.

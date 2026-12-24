@@ -1,0 +1,27 @@
+Uma lista de mudanças
+
+O SET recebe uma lista, e as listas do SQL são separadas por vírgula. O AND
+é outra coisa: ele junta duas condições e responde verdadeiro ou falso.
+
+    -- pets (nome, idade, peso)
+    --   Mel | 3 | 4
+    UPDATE pets SET idade = 7 AND peso = 5 WHERE nome = 'Mel';
+    SELECT * FROM pets;
+    -- Mel | 0 | 4
+
+O banco leu idade = (7 AND peso = 5). O peso é 4, a condição é falsa, e a
+idade de Mel virou 0. O peso nem foi tocado. Nenhum erro apareceu.
+
+O primeiro sinal de igual depois do SET grava. Todos os outros comparam.
+
+As mudanças acontecem ao mesmo tempo, com os valores antigos. Por isso dá
+para trocar duas colunas entre si:
+
+    UPDATE pets SET idade = peso, peso = idade;
+    SELECT * FROM pets;
+    -- Mel | 4 | 0
+
+O MySQL é uma exceção: lá, a segunda mudança já enxerga a primeira.
+
+Onde se erra: repetir a palavra SET em cada coluna. Ela aparece uma vez, e o
+resto da lista vem com vírgulas.

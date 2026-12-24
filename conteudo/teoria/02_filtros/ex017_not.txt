@@ -1,0 +1,21 @@
+Negando uma condição
+
+O NOT troca verdadeiro por falso. Com uma condição simples, é fácil. Com
+duas, o português engana: "não é A nem B" quer dizer que a linha é diferente
+de A e também é diferente de B.
+
+    SELECT 2 <> 1 AND 2 <> 2;    -- 0
+    SELECT 2 <> 1 OR 2 <> 2;     -- 1
+    SELECT 2 NOT IN (1, 2);      -- 0
+
+O valor é 2, e queremos recusar 1 e 2. O OR deixa passar, porque 2 é mesmo
+diferente de 1. Todo valor é diferente de pelo menos um dos dois, e por isso
+uma condição assim nunca recusa nada.
+
+A regra geral, conhecida como lei de De Morgan: ao negar, o OR vira AND, e o
+AND vira OR. O contrário de "A ou B" é "nem A, e nem B".
+
+O NOT IN poupa esse raciocínio: você diz a lista proibida e pronto.
+
+Onde se erra: desconfiar pouco de um filtro que não filtra. Se as linhas
+proibidas continuam lá, procure um OR entre dois <>.

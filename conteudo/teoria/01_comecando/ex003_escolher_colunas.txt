@@ -1,0 +1,22 @@
+Escolhendo as colunas
+
+A lista do SELECT define o formato do resultado: quantas colunas, quais e em
+que ordem. Ela não muda nada na tabela, que continua inteira no banco.
+
+    -- filmes (titulo, ano, diretor)
+    --   Maré  | 2001 | Rui
+    --   Duna  | 2021 | Bia
+    SELECT ano, titulo FROM filmes;
+    -- 2001 | Maré
+    -- 2021 | Duna
+
+A ordem é a do seu pedido, e não a da criação da tabela. A mesma coluna pode
+até aparecer duas vezes, embora isso raramente sirva para algo.
+
+Pedir só o necessário tem duas vantagens. O resultado fica mais fácil de
+ler, e o banco trafega menos dados, o que faz diferença quando a tabela tem
+textos longos ou imagens.
+
+Onde se erra: esquecer que o número de linhas não depende disso. Escolher
+colunas corta a tabela na vertical. Quem corta na horizontal, escolhendo
+linhas, é o WHERE, que vem mais adiante.

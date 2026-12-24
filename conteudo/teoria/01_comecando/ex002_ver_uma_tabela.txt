@@ -1,0 +1,27 @@
+Tabelas, linhas e colunas
+
+Um banco guarda tabelas. Cada uma trata de um assunto só, e todas as linhas
+dela têm as mesmas colunas. O FROM diz de qual tabela as linhas saem.
+
+    -- filmes (titulo, ano)
+    --   Maré  | 2001
+    --   Duna  | 2021
+    SELECT * FROM filmes;
+    -- Maré | 2001
+    -- Duna | 2021
+
+O nome precisa ser igual ao que foi usado na criação. O banco não adivinha
+plural, acento nem erro de digitação:
+
+    SELECT * FROM filme;   -- erro: no such table: filme
+
+A mensagem quer dizer "não existe essa tabela". Quando ela aparecer, compare
+com a lista de tabelas do banco.
+
+O asterisco é ótimo para espiar uma tabela que você não conhece. Em um
+programa, é melhor citar as colunas: se alguém criar uma coluna nova, o
+resultado não muda sem você saber.
+
+Onde se erra: confundir tabela com coluna. O que vem depois do FROM é sempre
+o lugar de onde os dados saem, e o que vem depois do SELECT é o que você
+quer ver.

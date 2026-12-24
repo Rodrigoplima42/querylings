@@ -1,0 +1,27 @@
+Contar não é somar
+
+COUNT responde "quantas linhas", e SUM responde "quanto dá tudo junto". Os
+nomes parecidos confundem, e os dois devolvem números plausíveis, sem erro.
+
+    -- caixas (fruta, peso)
+    --   uva  | 4
+    --   caju | 10
+    --   kiwi | NULL
+    SELECT COUNT(*), SUM(peso) FROM caixas;
+    -- 3 | 14
+    SELECT AVG(peso), MIN(peso), MAX(peso) FROM caixas;
+    -- 7.0 | 4 | 10
+
+Repare na média: 14 dividido por 2, e não por 3. O kiwi não tem peso, e a
+linha dele não entra nem na soma nem na contagem. Trocar o NULL por 0 daria
+uma média diferente.
+
+MIN e MAX também funcionam com textos e datas. O MAX de uma coluna de datas
+é a mais recente.
+
+Sem nenhuma linha, COUNT dá 0, mas os outros dão NULL: não existe maior de
+coisa nenhuma.
+
+    SELECT SUM(peso) FROM caixas WHERE peso > 99;   -- NULL
+
+Onde se erra: usar esse NULL em uma conta logo depois, e perder o total.

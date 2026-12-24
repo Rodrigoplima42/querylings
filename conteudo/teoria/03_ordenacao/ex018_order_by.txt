@@ -1,0 +1,26 @@
+A ordem das linhas
+
+Uma tabela, para o banco, é um conjunto de linhas, sem primeira nem última.
+Sem ORDER BY, ele devolve na ordem que der menos trabalho. Hoje pode ser a
+de cadastro, e amanhã, com um índice novo, outra.
+
+O ORDER BY ordena só o resultado. A tabela não muda.
+
+    -- filmes (titulo, minutos)
+    --   Serra | 110
+    --   Maré  | 95
+    --   Duna  | 155
+    SELECT titulo FROM filmes ORDER BY minutos;
+    -- Maré
+    -- Serra
+    -- Duna
+
+Repare que a coluna da ordem nem precisa aparecer no SELECT. Números vão do
+menor para o maior, textos, pela ordem das letras, e datas no formato
+ano-mês-dia, da mais antiga para a mais nova.
+
+O ORDER BY fica depois do WHERE: primeiro se escolhem as linhas, depois se
+arruma o que sobrou.
+
+Onde se erra: números guardados como texto. A ordem passa a ser a das
+letras, e '10' vem antes de '9', porque o caractere 1 vem antes do 9.

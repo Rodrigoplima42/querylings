@@ -1,0 +1,28 @@
+Um ponto para voltar
+
+Às vezes, só um pedaço da transação deu errado. O SAVEPOINT marca um lugar
+no meio, como quem salva um jogo antes de uma parte difícil.
+
+    -- lista (item)
+    --   pão
+    BEGIN;
+    INSERT INTO lista VALUES ('leite');
+    SAVEPOINT meio;
+    INSERT INTO lista VALUES ('bolo');
+    ROLLBACK TO meio;
+    INSERT INTO lista VALUES ('café');
+    COMMIT;
+    SELECT * FROM lista;
+    -- pão
+    -- leite
+    -- café
+
+O bolo foi desfeito, e o leite ficou. Depois da volta, a transação continua
+aberta. Já sem o TO, o ROLLBACK desfaz tudo e encerra a transação, e um
+COMMIT depois disso não tem o que confirmar:
+
+    BEGIN; ROLLBACK;
+    COMMIT;   -- erro: cannot commit - no transaction is active
+
+Onde se erra: achar que voltar ao ponto o apaga. Ele continua marcado, e dá
+para voltar a ele de novo. Quem o retira é o RELEASE.

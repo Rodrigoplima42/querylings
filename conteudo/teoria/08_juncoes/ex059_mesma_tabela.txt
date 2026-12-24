@@ -1,0 +1,27 @@
+Dois papéis para a mesma tabela
+
+Uma tabela pode apontar para ela mesma: uma pasta fica dentro de outra
+pasta, um comentário responde a outro comentário. Para o JOIN, não há nada
+de especial. São duas leituras da mesma tabela, cada uma com o seu apelido.
+
+    -- pastas (id, nome, dentro_de)
+    --   1 | casa  | NULL
+    --   2 | fotos | 1
+    --   3 | praia | 2
+    SELECT p.nome, mae.nome AS fica_em
+    FROM pastas p JOIN pastas mae ON p.dentro_de = mae.id;
+    -- nome | fica_em
+    -- fotos | casa
+    -- praia | fotos
+
+Dê apelidos que digam o papel de cada uma. Com p1 e p2, é fácil se perder.
+
+Para montar o ON, leia em voz alta: "o número que a pasta guarda é o id da
+mãe dela". Invertida, a condição também roda, mas mostra as filhas no lugar
+da mãe.
+
+A pasta casa não apareceu, porque não está dentro de nenhuma. Se ela fizer
+falta, use um LEFT JOIN.
+
+Onde se erra: esperar que isso suba todos os níveis. Cada JOIN sobe um só.
+Para uma altura qualquer, existe o WITH RECURSIVE, mais adiante.

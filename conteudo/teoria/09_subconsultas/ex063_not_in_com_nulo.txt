@@ -1,0 +1,23 @@
+O "não sei" dentro da lista
+
+x NOT IN (a, b) é o mesmo que x <> a AND x <> b. Se b é NULL, a segunda
+comparação dá NULL, que é "não sei". E um AND com "não sei" nunca chega a
+ser verdadeiro.
+
+    SELECT 3 NOT IN (1, 2);      -- 1
+    SELECT 3 NOT IN (1, NULL);   -- NULL
+    SELECT 1 NOT IN (1, NULL);   -- 0
+    SELECT 1 IN (1, NULL);       -- 1
+
+O raciocínio do banco é correto: se há um valor desconhecido na lista, ele
+pode muito bem ser o 3. Então não dá para afirmar que o 3 está fora.
+
+Repare que o IN não sofre disso. Achando um igual, a resposta é certa, e o
+NULL não importa.
+
+O perigo é que tudo funciona bem até o dia em que alguém grava a primeira
+linha com NULL. A partir daí, a consulta vem vazia, sem erro nenhum.
+
+Onde se erra: usar NOT IN com uma coluna que aceita NULL. Tire os NULL
+dentro da subconsulta, ou use o NOT EXISTS, que vem logo mais e não tem esse
+problema.

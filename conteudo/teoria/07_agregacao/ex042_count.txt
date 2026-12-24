@@ -1,0 +1,24 @@
+Muitas linhas, um valor
+
+Até aqui, cada linha da tabela dava uma linha do resultado. Uma função de
+agregação faz outra coisa: olha todas as linhas de uma vez e devolve uma só.
+
+    -- jogos (nome, pontos)
+    --   Lia | 30
+    --   Rui | 80
+    --   Bia | 55
+    SELECT COUNT(*) FROM jogos WHERE pontos > 50;
+    -- 2
+
+O WHERE roda antes. Ele escolhe as linhas, e a função só vê as que sobraram.
+
+Se não sobrar nenhuma, o resultado ainda é uma linha, com o valor 0. Zero é
+uma resposta: não há nenhum.
+
+    SELECT COUNT(*) FROM jogos WHERE pontos > 500;   -- 0
+
+O asterisco quer dizer "a linha inteira, seja lá o que houver nela". O banco
+não precisa ler as colunas para contar, e por isso ele não é mais lento.
+
+Onde se erra: trazer todas as linhas para o programa e contar lá. O banco
+faz isso muito mais rápido, e manda um número só pela rede.

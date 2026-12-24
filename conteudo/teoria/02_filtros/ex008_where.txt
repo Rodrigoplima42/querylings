@@ -1,0 +1,27 @@
+O WHERE testa linha por linha
+
+O banco passa por cada linha da tabela e faz a pergunta do WHERE. Se a
+resposta for verdadeira, a linha entra no resultado. As outras ficam de
+fora, mas continuam na tabela.
+
+    -- filmes (titulo, ano)
+    --   Maré  | 2001
+    --   Duna  | 2021
+    --   Volta | 2021
+    SELECT titulo FROM filmes WHERE ano = 2021;
+    -- Duna
+    -- Volta
+
+A coluna da condição não precisa aparecer no SELECT. Aqui, o ano serviu só
+para escolher.
+
+A ordem das partes é fixa: SELECT, FROM, WHERE. Repare que a igualdade é um
+sinal só, e não dois, como em muitas linguagens.
+
+Se nenhuma linha servir, o resultado é uma tabela vazia. Isso não é um erro,
+é uma resposta: não há nenhuma.
+
+    SELECT titulo FROM filmes WHERE ano = 1990;   -- nenhuma linha
+
+Onde se erra: um resultado vazio inesperado. Confira se o texto está escrito
+como na tabela, com os mesmos acentos e as mesmas maiúsculas.

@@ -1,0 +1,5 @@
+Veio uma linha só, com a contagem de todos os produtos.
+~
+Diga ao banco para separar por categoria.
+~
+Acrescente no fim: GROUP BY categoria;

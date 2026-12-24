@@ -1,0 +1,5 @@
+Só vieram os clientes com pedido pago, e não todos.
+~
+Um pedido só serve de par se for daquele cliente e estiver pago. São duas condições no ON.
+~
+Apague o WHERE e acrescente ao ON: AND p.status = 'pago'

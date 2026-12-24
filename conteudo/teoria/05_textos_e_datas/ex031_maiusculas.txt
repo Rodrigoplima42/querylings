@@ -1,0 +1,24 @@
+Comparar sem ligar para maiúsculas
+
+Para o computador, cada letra é um número, e A e a são números diferentes.
+Por isso o = só aceita textos idênticos.
+
+    SELECT 'Rua' = 'rua';                 -- 0
+    SELECT LOWER('Rua') = 'rua';          -- 1
+    SELECT UPPER('rua nova');             -- RUA NOVA
+
+O LOWER não muda a tabela: cria uma versão em minúsculas só para a
+comparação. Se o outro lado também vier de fora, digitado por alguém, passe
+os dois pela função.
+
+A melhor solução a longo prazo é arrumar na entrada: guardar os e-mails já
+em minúsculas, por exemplo. Aí nenhuma consulta precisa se preocupar com
+isso.
+
+Um detalhe do SQLite: LOWER e UPPER só conhecem as letras sem acento. Os
+outros bancos costumam tratar todas.
+
+    SELECT LOWER('ÁGUA');   -- Água
+
+Onde se erra: aplicar LOWER na coluna e comparar com um texto que ainda tem
+maiúsculas, como em LOWER(nome) = 'Rua'. Essa condição nunca é verdadeira.

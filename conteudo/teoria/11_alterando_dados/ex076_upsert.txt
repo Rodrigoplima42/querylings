@@ -1,0 +1,26 @@
+Inserir ou atualizar em um passo
+
+"Se já existe, atualize; se não, insira" pode ser feito com uma consulta
+antes. Mas, entre a consulta e a gravação, outro programa pode inserir a
+mesma linha. Em um comando só, isso não acontece.
+
+    CREATE TABLE placar (nome TEXT PRIMARY KEY, vitorias INTEGER);
+    INSERT INTO placar VALUES ('Lia', 4);
+    INSERT INTO placar VALUES ('Lia', 1), ('Rui', 1)
+    ON CONFLICT (nome) DO UPDATE SET vitorias = vitorias + 1;
+    SELECT * FROM placar;
+    -- Lia | 5
+    -- Rui | 1
+
+Lia bateu com a linha que já existia e foi atualizada. Rui não bateu com
+nada e entrou normalmente.
+
+No DO UPDATE, o nome sozinho é o valor que já estava na tabela. O excluded é
+a linha nova, a que foi barrada. DO NOTHING também existe, e deixa tudo como
+estava.
+
+A coluna do conflito precisa ser uma chave ou ter UNIQUE. Sem essa regra, o
+banco recusa o comando.
+
+Onde se erra: usar INSERT OR REPLACE para isso. Ele apaga a linha antiga e
+põe a nova no lugar, e as colunas que você não citou perdem o valor.

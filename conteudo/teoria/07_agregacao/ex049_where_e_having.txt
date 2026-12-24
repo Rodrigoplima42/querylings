@@ -1,0 +1,28 @@
+A ordem em que tudo acontece
+
+A ordem escrita não é a ordem em que o banco trabalha. Ele começa pelo FROM,
+filtra com o WHERE, agrupa, filtra os grupos com o HAVING, calcula o SELECT,
+ordena e, no fim, corta com o LIMIT.
+
+Isso explica muita coisa: por que o WHERE não conhece os totais, e por que o
+ORDER BY conhece os apelidos do SELECT.
+
+    -- jogos (nome, fase, pontos)
+    --   Lia | 1 | 30
+    --   Lia | 2 | 50
+    --   Rui | 1 | 80
+    --   Rui | 2 | 5
+    SELECT nome, SUM(pontos) AS total FROM jogos
+    WHERE pontos > 10
+    GROUP BY nome HAVING COUNT(*) > 1;
+    -- Lia | 80
+
+A linha de 5 pontos saiu antes de tudo. Rui ficou com uma linha só, e o
+HAVING o recusou.
+
+Quando os dois filtros aparecem juntos, leia a pergunta em partes: que
+linhas entram na conta? E que resultados interessam?
+
+Onde se erra: pôr no HAVING o que é das linhas. Fora de uma agregação, uma
+coluna ali tem o valor de uma linha qualquer do grupo, e o filtro vira
+sorteio.

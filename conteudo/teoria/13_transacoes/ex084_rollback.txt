@@ -1,0 +1,29 @@
+Tudo ou nada
+
+Transferir dinheiro são dois UPDATE: tirar de uma conta e pôr na outra. Se a
+luz acabar entre os dois, o dinheiro some. A transação faz com que os dois
+valham como um passo só.
+
+    -- contas (nome, saldo)
+    --   Lia | 100
+    --   Rui | 0
+    BEGIN;
+    UPDATE contas SET saldo = saldo - 60 WHERE nome = 'Lia';
+    UPDATE contas SET saldo = saldo + 60 WHERE nome = 'Rui';
+    SELECT saldo FROM contas;
+    -- 40
+    -- 60
+    ROLLBACK;
+    SELECT saldo FROM contas;
+    -- 100
+    -- 0
+
+Lá dentro, você já vê as mudanças. Os outros programas só as veem depois do
+COMMIT. Se tudo cair antes dele, o banco volta sozinho ao que era.
+
+Fora de uma transação, cada comando é confirmado na hora em que termina, e
+não há como voltar.
+
+Onde se erra: abrir uma transação e esquecer de fechá-la. O SQLite não deixa
+que outro programa grave enquanto ela tiver mudanças pendentes. Transações
+devem ser curtas.

@@ -1,0 +1,27 @@
+A ordem de dentro e a de fora
+
+Existem dois ORDER BY possíveis em uma consulta com janela. O de dentro do
+OVER diz em que ordem os números são dados. O do fim diz em que ordem as
+linhas são mostradas. Um não depende do outro.
+
+    -- corrida (nome, segundos)
+    --   Lia | 58
+    --   Rui | 51
+    --   Bia | 55
+    SELECT ROW_NUMBER() OVER (ORDER BY segundos) AS lugar, nome
+    FROM corrida ORDER BY nome;
+    -- 2 | Bia
+    -- 3 | Lia
+    -- 1 | Rui
+
+Rui foi o mais rápido e é o número 1, mas a lista saiu em ordem alfabética.
+
+Os números existem só no resultado. Se alguém entrar ou sair, eles mudam, e
+por isso não servem como identidade de uma linha.
+
+O ROW_NUMBER nunca repete um número. Em um empate, alguém fica na frente, e
+sem um critério de desempate não há garantia de quem será. Uma segunda
+coluna no ORDER BY resolve.
+
+Onde se erra: contar com a ordem do OVER para mostrar o resultado. Muitas
+vezes ela aparece por acaso. Se a ordem importa, escreva o ORDER BY do fim.

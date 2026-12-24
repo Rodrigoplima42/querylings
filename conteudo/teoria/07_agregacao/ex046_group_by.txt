@@ -1,0 +1,27 @@
+Formando grupos
+
+O GROUP BY separa as linhas em montes, um para cada valor diferente, e a
+agregação é feita em cada monte. O resultado tem uma linha por monte.
+
+    -- jogos (nome, pontos)
+    --   Lia | 30
+    --   Rui | 80
+    --   Lia | 50
+    SELECT nome, SUM(pontos) FROM jogos GROUP BY nome;
+    -- Lia | 80
+    -- Rui | 80
+
+Sem o GROUP BY, a tabela inteira é um monte só, e o resultado tem uma linha.
+
+Na pergunta, ele costuma aparecer como "por" ou "em cada": vendas por mês,
+alunos em cada turma. O que vem depois dessa palavra é o que vai no GROUP
+BY.
+
+Com duas colunas, forma-se um monte para cada combinação que existe: por
+loja e por mês, por exemplo.
+
+Todos os NULL ficam juntos em um grupo só.
+
+Onde se erra: esperar uma linha para quem não tem nada. Um grupo só existe
+se houver ao menos uma linha dele. Um mês sem vendas não aparece com 0:
+simplesmente não aparece.

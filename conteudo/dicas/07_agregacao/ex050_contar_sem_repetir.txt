@@ -1,0 +1,5 @@
+Ana pegou três livros, mas é uma pessoa só.
+~
+Falta uma palavra antes de leitor.
+~
+A segunda conta é COUNT(DISTINCT leitor).

@@ -1,0 +1,5 @@
+O ROLLBACK sozinho desfaz tudo e termina a transação. Não sobrou nada para o COMMIT.
+~
+Diga até onde voltar.
+~
+A linha certa é: ROLLBACK TO antes_de_apagar;

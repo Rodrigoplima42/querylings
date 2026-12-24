@@ -1,0 +1,5 @@
+Estojo e Agenda têm estoque 0, mas aparecem como acabando.
+~
+0 também é menor que 10, e o CASE fica com a primeira condição que servir.
+~
+Teste o 0 antes: troque as duas linhas com WHEN de lugar.

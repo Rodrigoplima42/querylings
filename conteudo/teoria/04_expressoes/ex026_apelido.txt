@@ -1,0 +1,21 @@
+Nomes que o banco entende
+
+Um nome comum começa com uma letra ou _ e segue com letras, números e _.
+Fora disso, só entre aspas duplas. O espaço é o caso mais comum, porque
+separa palavras: em AS total geral, o banco entende o nome total e estranha
+a palavra seguinte.
+
+    SELECT 8 AS total geral;       -- erro: near "geral": syntax error
+    SELECT 8 AS "total geral";
+    -- total geral
+    -- 8
+
+Com aspas funciona, mas cada uso posterior desse nome também precisa delas.
+Por isso o costume é usar minúsculas, sem acento, e _ no lugar do espaço.
+
+O apelido vale para o resultado, e o ORDER BY já o enxerga, porque roda
+depois do SELECT. O WHERE roda antes, e na maioria dos bancos ainda não
+conhece o apelido. O SQLite aceita, mas é melhor não contar com isso.
+
+Onde se erra: escolher como nome uma palavra do SQL, como order ou group. O
+erro aponta para um lugar estranho, e a solução é trocar o nome.

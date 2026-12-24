@@ -1,0 +1,24 @@
+Quem é resolvido primeiro
+
+Como a multiplicação vem antes da soma, o AND vem antes do OR. A condição a
+OR b AND c é lida como a OR (b AND c), por mais que o espaçamento sugira
+outra coisa.
+
+    SELECT 1 OR 0 AND 0;     -- 1
+    SELECT (1 OR 0) AND 0;   -- 0
+
+Aqui, 1 é verdadeiro e 0 é falso. Só os parênteses mudaram, e a resposta
+virou.
+
+Em uma consulta, o sintoma é uma condição que parece não valer para todo
+mundo. Em "é comédia ou drama, e é de graça", sem os parênteses o "de graça"
+só vale para os dramas, e as comédias pagas passam.
+
+O NOT vem antes dos dois. A ordem completa é NOT, AND e OR.
+
+Não há prêmio por decorar isso. Sempre que AND e OR aparecem juntos, ponha
+os parênteses, até quando não são necessários: quem lê depois não precisa
+parar para pensar.
+
+Onde se erra: conferir só se as linhas certas vieram. Neste engano elas vêm,
+e junto vêm outras. Procure as que estão sobrando.

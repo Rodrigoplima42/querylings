@@ -1,0 +1,5 @@
+A numeração seguiu a ordem alfabética.
+~
+O ORDER BY de dentro do OVER precisa começar pelo ano.
+~
+A conta fica: ROW_NUMBER() OVER (ORDER BY ano, titulo) AS posicao

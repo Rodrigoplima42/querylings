@@ -1,0 +1,5 @@
+O aluno 2 faltou, e a nota final dele ficou NULL.
+~
+Troque a nota que falta por 0 antes de somar.
+~
+A conta fica: COALESCE(nota, 0) + 1

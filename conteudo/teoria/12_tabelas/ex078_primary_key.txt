@@ -1,0 +1,25 @@
+Como apontar para uma linha
+
+Nomes se repetem e mudam. Para dizer "esta linha, e nenhuma outra", a tabela
+precisa de um valor que nunca se repita. Essa é a chave primária, e é ela
+que as outras tabelas guardam.
+
+    CREATE TABLE pets (codigo INTEGER PRIMARY KEY, nome TEXT);
+    INSERT INTO pets VALUES (5, 'Mel');
+    INSERT INTO pets (nome) VALUES ('Bob');
+    SELECT * FROM pets;
+    -- 5 | Mel
+    -- 6 | Bob
+    INSERT INTO pets VALUES (5, 'Tom');
+    -- erro: UNIQUE constraint failed: pets.codigo
+
+No SQLite, o número automático é o maior que existe mais 1. Os outros bancos
+têm o seu próprio jeito de pedir isso, como AUTO_INCREMENT no MySQL e
+GENERATED AS IDENTITY no PostgreSQL.
+
+A chave pode ter mais de uma coluna, como em uma tabela que só liga duas
+outras.
+
+Onde se erra: usar como chave um dado da vida real, como o e-mail ou a placa
+do carro. Um dia ele muda, e todas as tabelas que o guardavam precisam mudar
+junto. Um número sem significado nunca precisa mudar.

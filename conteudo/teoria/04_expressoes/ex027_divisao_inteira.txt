@@ -1,0 +1,25 @@
+Divisão de inteiros
+
+O tipo do resultado depende dos tipos que entram na conta. Dois inteiros dão
+um inteiro, e na divisão o que passar da vírgula é cortado. Não é um
+arredondamento: 1.9 vira 1.
+
+    SELECT 19 / 10;           -- 1
+    SELECT 19 / 10.0;         -- 1.9
+    SELECT 19 * 1.0 / 10;     -- 1.9
+    SELECT -7 / 2;            -- -3
+
+Basta um dos dois lados ter casas decimais para a conta inteira ser feita
+com elas. Quando os dois são colunas de inteiros, multiplicar por 1.0 ou
+usar CAST(a AS REAL) resolve.
+
+O momento importa. Em 19 / 10 * 1.0, a divisão acontece primeiro, já perdeu
+o pedaço, e o 1.0 chega tarde:
+
+    SELECT 19 / 10 * 1.0;   -- 1.0
+
+É o clássico da porcentagem: em feitos / total * 100, com inteiros, tudo que
+não está completo dá 0.
+
+Onde se erra: testar só com números que dividem certinho. Dez dividido por
+cinco dá 2 dos dois jeitos, e o engano passa.

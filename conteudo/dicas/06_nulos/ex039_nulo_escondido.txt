@@ -1,0 +1,5 @@
+Falta um livro: o que tem NULL no lugar do autor.
+~
+Aceite também as linhas em que autor_id é NULL.
+~
+A última linha fica: WHERE autor_id <> 1 OR autor_id IS NULL;

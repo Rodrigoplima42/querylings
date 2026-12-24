@@ -1,0 +1,7 @@
+Ana só conseguiu votar uma vez na vida.
+~
+O que não pode se repetir é a dupla pessoa e enquete.
+~
+Tire o UNIQUE da coluna pessoa e ponha uma vírgula depois de voto TEXT.
+~
+A linha nova, no fim, é: UNIQUE (pessoa, enquete)

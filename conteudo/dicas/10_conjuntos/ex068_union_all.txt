@@ -1,0 +1,5 @@
+Foram seis votos, mas a contagem só achou dois.
+~
+O UNION jogou fora os votos iguais.
+~
+Troque UNION por UNION ALL.

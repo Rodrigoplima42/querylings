@@ -1,0 +1,5 @@
+Vieram as linhas, e não a quantidade delas.
+~
+Troque a coluna por uma função que conta.
+~
+A primeira linha fica: SELECT COUNT(*) AS esgotados

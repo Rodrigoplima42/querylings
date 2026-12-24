@@ -1,0 +1,29 @@
+Conjuntos de linhas
+
+O resultado de uma consulta pode ser tratado como um conjunto. O INTERSECT é
+o que está nos dois, e o EXCEPT, o que está no primeiro e não no segundo.
+
+    -- segunda (nome)
+    --   Lia
+    --   Rui
+    -- terca (nome)
+    --   Rui
+    --   Bia
+    SELECT nome FROM segunda INTERSECT SELECT nome FROM terca;   -- Rui
+    SELECT nome FROM segunda EXCEPT SELECT nome FROM terca;      -- Lia
+    SELECT nome FROM terca EXCEPT SELECT nome FROM segunda;      -- Bia
+
+No EXCEPT, a ordem importa, como em uma subtração. No INTERSECT, não.
+
+Os dois comparam a linha inteira e tiram as repetidas. As regras são as do
+UNION: o mesmo número de colunas, casadas pela posição.
+
+Ao contrário do NOT IN, o EXCEPT não tropeça no NULL: aqui, dois NULL contam
+como iguais.
+
+Muitas frases viram isso naturalmente. "Quem veio na segunda, mas não na
+terça" é um EXCEPT.
+
+Onde se erra: acrescentar colunas para mostrar mais dados. Com o dia na
+lista, nenhuma linha de segunda é igual a uma de terça, e o EXCEPT não tira
+ninguém.

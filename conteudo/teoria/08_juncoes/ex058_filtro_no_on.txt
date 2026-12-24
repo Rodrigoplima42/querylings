@@ -1,0 +1,28 @@
+Condição do par ou da linha
+
+Em um JOIN comum, tanto faz pôr uma condição no ON ou no WHERE. No LEFT
+JOIN, não. O ON decide quem serve de par, e quem ficar sem par continua no
+resultado. O WHERE decide quais linhas prontas ficam.
+
+    -- salas (nome)
+    --   A
+    --   B
+    -- aulas (sala, dia)
+    --   A | seg
+    --   B | ter
+    SELECT s.nome, a.dia FROM salas s
+    LEFT JOIN aulas a ON a.sala = s.nome WHERE a.dia = 'seg';
+    -- A | seg
+    SELECT s.nome, a.dia FROM salas s
+    LEFT JOIN aulas a ON a.sala = s.nome AND a.dia = 'seg';
+    -- A | seg
+    -- B | NULL
+
+Na primeira, a sala B achou a aula de terça, e o WHERE a tirou. Na segunda,
+a aula de terça nem serve de par, e B fica com NULL.
+
+As perguntas são diferentes: "as salas com aula na segunda" e "todas as
+salas, com a aula de segunda, se houver".
+
+Onde se erra: pôr no ON uma condição sobre a tabela da esquerda, esperando
+tirar linhas. No LEFT JOIN, ela só as deixa sem par.

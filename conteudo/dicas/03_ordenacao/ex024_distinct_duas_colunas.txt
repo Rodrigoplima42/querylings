@@ -1,0 +1,5 @@
+Ana aparece três vezes, cada uma com uma data.
+~
+Como as datas são diferentes, as linhas não são repetidas.
+~
+Tire a coluna retirada do SELECT.

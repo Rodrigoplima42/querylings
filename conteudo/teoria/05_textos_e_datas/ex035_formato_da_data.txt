@@ -1,0 +1,23 @@
+Por que ano-mês-dia
+
+O SQLite não tem um tipo próprio para datas: guarda um texto. A comparação é
+feita letra por letra, da esquerda para a direita, e o que decide é a
+primeira diferença.
+
+    SELECT '2025-12-31' < '2026-01-01';   -- 1
+    SELECT '31/12/2025' < '01/01/2026';   -- 0
+
+Com o ano na frente, a primeira diferença é a mais importante, e a ordem das
+letras coincide com a do tempo. Com o dia na frente, o banco decide pelo
+dia, que é o que menos importa.
+
+Os zeros à esquerda também fazem parte do formato. Sem eles, o mês 9 ficaria
+depois do 10:
+
+    SELECT '2026-9-01' < '2026-10-01';   -- 0
+
+Esse formato é um padrão internacional, o ISO 8601, e funciona em todos os
+bancos. Mostrar como dia/mês/ano é trabalho de quem exibe a data, no fim.
+
+Onde se erra: comparar uma coluna com uma data escrita em outro formato. Não
+há erro: o banco compara dois textos quaisquer e devolve linhas sem sentido.

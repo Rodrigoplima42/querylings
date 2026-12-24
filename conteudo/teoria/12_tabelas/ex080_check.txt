@@ -1,0 +1,27 @@
+A regra mora no banco
+
+Um banco costuma ser usado por mais de um programa: o site, o aplicativo, um
+script de alguém. Se a regra está só em um deles, os outros gravam o que
+quiserem. Com o CHECK, ela vale para todos.
+
+    CREATE TABLE salas (
+        nome TEXT,
+        lugares INTEGER CHECK (lugares > 0)
+    );
+    INSERT INTO salas VALUES ('A', -5);
+    -- erro: CHECK constraint failed: lugares > 0
+
+A mensagem traz a própria condição, e já diz o que está errado.
+
+A condição pode envolver mais de uma coluna. Nesse caso, ela vai em uma
+linha própria, no fim: CHECK (inicio < fim).
+
+O NULL passa. A linha só é recusada quando a condição é falsa, e "não sei"
+não é falso:
+
+    INSERT INTO salas VALUES ('B', NULL);
+    SELECT * FROM salas;
+    -- B | NULL
+
+Onde se erra: contar com o CHECK para tornar a coluna obrigatória. Isso é
+trabalho do NOT NULL, e os dois podem ser usados juntos.

@@ -1,0 +1,7 @@
+Sem nenhum %, o LIKE procura um título que seja só "de".
+~
+Pode haver qualquer coisa antes e qualquer coisa depois.
+~
+Com um espaço de cada lado da palavra, ela não é confundida com um pedaço de outra.
+~
+A linha certa é: WHERE titulo LIKE '% de %';

@@ -1,0 +1,5 @@
+Veio uma coluna só, chamada cidade, mas com os nomes dentro.
+~
+Falta algo no fim da linha do nome.
+~
+Escreva uma vírgula depois de nome.

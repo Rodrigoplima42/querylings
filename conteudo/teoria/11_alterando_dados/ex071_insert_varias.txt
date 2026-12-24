@@ -1,0 +1,23 @@
+Todas ou nenhuma
+
+Um INSERT com várias linhas é um comando só. Isso o deixa mais rápido do que
+vários, porque o banco lê, confere e grava uma vez. E traz uma garantia: ou
+entram todas, ou não entra nenhuma.
+
+    CREATE TABLE cores (nome TEXT UNIQUE);
+    INSERT INTO cores VALUES ('azul'), ('verde'), ('azul');
+    -- erro: UNIQUE constraint failed: cores.nome
+    SELECT COUNT(*) FROM cores;   -- 0
+
+A terceira linha repetiu um nome proibido, e as duas primeiras também foram
+desfeitas. A tabela não fica pela metade.
+
+A vírgula separa as linhas, e cada uma tem os seus parênteses. Todas
+precisam ter a mesma quantidade de valores.
+
+Quando a lista é longa, o costume é pôr uma linha embaixo da outra. Os
+valores ficam alinhados, e um engano salta aos olhos.
+
+Onde se erra: a última vírgula. Depois da última linha vem o ponto e
+vírgula, e não uma vírgula. Ao acrescentar uma linha no fim, lembre-se de
+pôr a vírgula na que era a última.

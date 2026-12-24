@@ -1,0 +1,24 @@
+O que é uma consulta
+
+Em muitas linguagens, você escreve o passo a passo. Em SQL, você descreve o
+resultado que quer, e o banco decide como chegar nele. Um pedido desses se
+chama consulta.
+
+Toda consulta que mostra algo começa com SELECT, e a resposta é sempre uma
+tabela, mesmo quando tem uma linha e uma coluna só. Sem uma tabela de
+origem, o banco apenas calcula o que você escreveu.
+
+    SELECT 2 + 3;             -- 5
+    SELECT 'tudo certo';      -- tudo certo
+    SELECT 10 AS nota, 'B';   -- 10 | B
+
+O banco lê a primeira palavra para saber que tipo de comando é aquele. Se
+não a reconhece, para ali mesmo e aponta para ela.
+
+Maiúsculas não fazem diferença nas palavras do SQL: select funciona igual. O
+costume de escrevê-las em maiúsculas só ajuda a separar o que é da linguagem
+do que é seu.
+
+Onde se erra: ler a mensagem de erro procurando o problema longe. Ela cita a
+palavra em que o banco se perdeu, e o engano costuma estar nela ou logo
+antes.

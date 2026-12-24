@@ -1,0 +1,23 @@
+-- Exercício 3: Só as colunas que interessam
+--
+-- No lugar do *, escreva os nomes das colunas, separados por vírgula. Elas
+-- aparecem na ordem em que você pediu.
+--
+-- Mostre só o nome e o preço dos produtos.
+--
+-- Banco: loja
+--   produtos (id, nome, categoria, preco, estoque)
+--
+-- Resultado esperado:
+--   nome      | preco
+--   ----------|------
+--   Caderno   | 18.5
+--   Caneta    | 2.5
+--   Mochila   | 120.0
+--   Estojo    | 25.0
+--   Garrafa   | 45.0
+--   Caneca    | 30.0
+--   Agenda    | 35.0
+--   Luminária | 89.9
+
+SELECT * FROM produtos;

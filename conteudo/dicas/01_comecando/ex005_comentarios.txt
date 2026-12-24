@@ -1,0 +1,5 @@
+Compare as colunas que vieram com as esperadas: qual falta?
+~
+Ela está escrita ali, mas o banco não a vê.
+~
+Apague os dois traços antes de ano.

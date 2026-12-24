@@ -1,0 +1,28 @@
+Todas as combinações
+
+Sem uma condição, todo par de linhas serve. Três cores e dois tamanhos dão
+seis pares. O nome disso é produto cartesiano, e às vezes é mesmo o que se
+quer.
+
+    -- cores (cor)
+    --   azul
+    --   verde
+    -- tamanhos (tamanho)
+    --   P
+    --   M
+    SELECT cor, tamanho FROM cores CROSS JOIN tamanhos;
+    -- azul | P
+    -- azul | M
+    -- verde | P
+    -- verde | M
+
+O CROSS JOIN diz isso com todas as letras: quem lê sabe que foi de
+propósito. Já um JOIN sem ON parece esquecimento, e o PostgreSQL nem o
+aceita. O SQLite e o MySQL aceitam.
+
+O estrago cresce rápido. Duas tabelas de dez mil linhas dão cem milhões de
+pares, e a consulta parece travada.
+
+Onde se erra: não olhar a quantidade de linhas. Se cada pedido tem um
+cliente só, o resultado deve ter tantas linhas quanto a tabela de pedidos.
+Muito mais do que isso é sinal de um ON que falta, ou que está errado.

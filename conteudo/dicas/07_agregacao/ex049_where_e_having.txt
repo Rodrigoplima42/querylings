@@ -1,0 +1,7 @@
+Falta o produto 1: foram 2 em um pedido e 5 em outro, 7 no total.
+~
+A regra sobre o pedido 4 é sobre linhas. A das 5 unidades é sobre a soma do grupo.
+~
+Ponha pedido_id <> 4 em um WHERE, antes do GROUP BY.
+~
+O HAVING fica: HAVING SUM(quantidade) >= 5

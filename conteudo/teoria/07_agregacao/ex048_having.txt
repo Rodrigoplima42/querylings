@@ -1,0 +1,25 @@
+Antes e depois de agrupar
+
+Há dois momentos para filtrar. Antes de agrupar, o que existe são linhas, e
+quem escolhe é o WHERE. Depois, o que existe são grupos, com seus totais, e
+quem escolhe é o HAVING.
+
+    -- jogos (nome, pontos)
+    --   Lia | 30
+    --   Rui | 80
+    --   Lia | 50
+    SELECT nome, SUM(pontos) FROM jogos
+    GROUP BY nome HAVING MIN(pontos) > 40;
+    -- Rui | 80
+
+Quando o WHERE roda, nenhum grupo foi formado, e perguntar por um total não
+faz sentido. O banco recusa, e a mensagem fala em mau uso de uma agregação:
+
+    SELECT nome FROM jogos WHERE SUM(pontos) > 40;
+    -- erro: misuse of aggregate function SUM()
+
+A regra prática: se a condição tem COUNT, SUM, AVG, MIN ou MAX, ela vai no
+HAVING. Se fala de uma coluna comum, vai no WHERE.
+
+Onde se erra: a posição. O HAVING vem depois do GROUP BY, porque precisa dos
+grupos prontos, e o WHERE vem antes.

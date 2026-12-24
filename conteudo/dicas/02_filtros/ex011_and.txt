@@ -1,0 +1,5 @@
+A vírgula separa colunas, e não condições.
+~
+Troque a vírgula por AND.
+~
+A linha certa é: WHERE categoria = 'papelaria' AND estoque > 0;

@@ -1,0 +1,25 @@
+Pertencer a uma lista
+
+O IN responde se um valor está em uma lista. É uma forma curta de vários =
+ligados por OR, com o mesmo resultado.
+
+    SELECT 3 IN (1, 3, 5);         -- 1
+    SELECT 'lua' IN ('sol');       -- 0
+    SELECT 'Sol' IN ('sol');       -- 0
+
+A lista fica entre parênteses, com vírgulas entre os valores, e pode ter
+qualquer tamanho, até um. A ordem não importa, e um valor repetido não faz
+mal.
+
+Aqui a vírgula é permitida porque os parênteses avisam: isto é uma lista.
+Solta no WHERE, ela não quer dizer nada para o banco.
+
+Além de mais curto, o IN evita dois enganos do OR: esquecer de repetir o
+nome da coluna e esquecer dos parênteses quando há também um AND.
+
+Mais adiante, a lista poderá vir de outra consulta, em vez de ser escrita à
+mão.
+
+Onde se erra: pôr a lista inteira dentro de um par de aspas só, como em IN
+('sol, lua'). Isso é uma lista com um texto só, que tem uma vírgula no meio.
+Cada valor tem as suas aspas.

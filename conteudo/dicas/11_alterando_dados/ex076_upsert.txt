@@ -1,0 +1,7 @@
+Já existe um produto de número 3, e o id não aceita repetidos.
+~
+Acrescente um ON CONFLICT (id) antes do ponto e vírgula.
+~
+O novo estoque é o que já havia mais o que chegou: estoque + excluded.estoque
+~
+A linha nova é: ON CONFLICT (id) DO UPDATE SET estoque = estoque + excluded.estoque;

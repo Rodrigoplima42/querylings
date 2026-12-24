@@ -1,0 +1,5 @@
+As duas últimas partes estão trocadas.
+~
+Faz sentido pensar assim: primeiro ordena, depois corta.
+~
+Escreva o ORDER BY preco antes do LIMIT 3;

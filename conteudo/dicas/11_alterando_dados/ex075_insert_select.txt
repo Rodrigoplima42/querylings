@@ -1,0 +1,5 @@
+O VALUES é para valores escritos à mão.
+~
+O SELECT entra no lugar do VALUES, e não dentro dele.
+~
+Apague o VALUES e os parênteses em volta do SELECT.

@@ -1,0 +1,5 @@
+O segundo INSERT não disse a quantidade.
+~
+Não mexa nos INSERT: dê um valor padrão à coluna.
+~
+A linha certa é: quantidade INTEGER NOT NULL DEFAULT 1

@@ -1,0 +1,25 @@
+Arredondar é a última etapa
+
+O ROUND devolve o número mais próximo com aquela quantidade de casas. Ele
+não muda o que está guardado, só o que aparece.
+
+    SELECT ROUND(2.678, 2);   -- 2.68
+    SELECT ROUND(2.678, 1);   -- 2.7
+    SELECT ROUND(2.678);      -- 3.0
+
+Sem o segundo valor, sobra um número redondo, mas ainda do tipo com vírgula:
+3.0, e não 3.
+
+Uma função recebe os valores entre parênteses, separados por vírgula, e a
+ordem é fixa. O primeiro valor pode ser uma conta inteira, que é feita
+antes.
+
+Arredonde só no fim. Se você arredonda cada parcela e depois soma, os
+pequenos erros se acumulam, e o total não bate.
+
+Números com vírgula são aproximações, e por isso o arredondamento de casos
+no meio do caminho, como 2.675, às vezes surpreende. Para dinheiro, muitos
+sistemas guardam os centavos como inteiro.
+
+Onde se erra: fechar o parêntese cedo demais, em ROUND(preco) / 3, 2. O
+ROUND age sozinho no preço, e o 2 vira outra coluna.

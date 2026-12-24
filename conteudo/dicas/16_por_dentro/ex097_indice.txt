@@ -1,0 +1,5 @@
+O plano diz SCAN: o índice não ajudou.
+~
+A consulta procura por ano, mas o índice é de outra coluna.
+~
+A linha certa é: CREATE INDEX livros_por_ano ON livros (ano);

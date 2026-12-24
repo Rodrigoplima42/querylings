@@ -1,0 +1,7 @@
+Veio só o maior livro de todos.
+~
+Para cada livro, o maior que interessa é o do gênero dele.
+~
+O gênero do livro da consulta de fora é l.genero.
+~
+Acrescente à subconsulta: WHERE genero = l.genero

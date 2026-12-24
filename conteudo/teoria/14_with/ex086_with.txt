@@ -1,0 +1,29 @@
+Uma consulta com nome
+
+Subconsulta dentro de subconsulta se lê de dentro para fora, e cansa. O WITH
+põe as etapas em ordem, de cima para baixo, cada uma com um nome.
+
+    -- jogos (nome, pontos)
+    --   Lia | 30
+    --   Lia | 50
+    --   Rui | 20
+    WITH totais AS (
+        SELECT nome, SUM(pontos) AS total FROM jogos GROUP BY nome
+    ),
+    melhor AS (
+        SELECT MAX(total) AS maior FROM totais
+    )
+    SELECT nome, total FROM totais JOIN melhor ON total = maior;
+    -- Lia | 80
+
+O WITH aparece uma vez, e as etapas são separadas por vírgula. Cada uma pode
+usar as anteriores, e a mesma pode ser usada mais de uma vez.
+
+O nome só existe durante essa consulta. No comando seguinte, já não há mais
+totais.
+
+Escolha nomes que digam o que há dentro: folha, totais, ativos. Com bons
+nomes, a consulta final quase se lê como uma frase.
+
+Onde se erra: pôr um ponto e vírgula depois da última etapa. O WITH não é um
+comando sozinho, e precisa da consulta que vem depois dele.

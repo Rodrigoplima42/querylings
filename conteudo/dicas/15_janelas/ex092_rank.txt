@@ -1,0 +1,5 @@
+Joana está em 4º, mas o pedido diz que nenhuma posição é pulada.
+~
+Entre as três funções do enunciado, qual dá 1, 2, 2, 3?
+~
+Troque RANK por DENSE_RANK.

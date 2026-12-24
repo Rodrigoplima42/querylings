@@ -1,0 +1,24 @@
+Moldes com LIKE
+
+O LIKE compara o texto inteiro com um molde. No molde, dois sinais são
+especiais: o % vale por qualquer pedaço, até vazio, e o _ vale por
+exatamente um caractere.
+
+    SELECT 'sol' LIKE 's%';          -- 1
+    SELECT 'girassol' LIKE 'sol';    -- 0
+    SELECT 'girassol' LIKE '%sol';   -- 1
+    SELECT 'sal' LIKE 's_l';         -- 1
+
+O segundo dá falso porque, sem nenhum %, o LIKE é quase um =. Ele não
+procura "dentro": quem diz que pode haver algo antes ou depois é o %.
+
+Os espaços do molde contam. Com eles, dá para achar uma palavra inteira, e
+não um pedaço de outra: '%sol%' também encontra "solda".
+
+No SQLite, o LIKE não diferencia maiúsculas de minúsculas nas letras sem
+acento. Em outros bancos, isso varia.
+
+    SELECT 'SOL' LIKE 'sol';   -- 1
+
+Onde se erra: usar o molde com o =. Em nome = 'Ana%', o banco procura alguém
+que tenha um % de verdade no nome.

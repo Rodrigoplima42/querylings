@@ -1,0 +1,27 @@
+Juntando condições com AND
+
+O WHERE recebe uma condição só. O AND monta uma condição maior com duas
+menores, e o resultado só é verdadeiro se as duas forem.
+
+    SELECT 1 = 1 AND 2 = 2;   -- 1
+    SELECT 1 = 1 AND 2 = 9;   -- 0
+
+Cada AND que você acrescenta aperta o filtro: o número de linhas fica igual
+ou diminui, e nunca aumenta.
+
+    -- filmes (titulo, ano, nota)
+    --   Maré  | 2001 | 9
+    --   Duna  | 2021 | 9
+    --   Volta | 2021 | 4
+    SELECT titulo FROM filmes WHERE nota > 5 AND ano > 2010;
+    -- Duna
+
+A vírgula, no SQL, separa itens de uma lista: as colunas do SELECT, os
+valores de um INSERT. Uma condição não é uma lista, e por isso ela não serve
+ali.
+
+Quando as condições são muitas, o costume é pôr uma em cada linha, com o AND
+no começo. Fica fácil ler e desligar uma delas.
+
+Onde se erra: repetir a palavra WHERE. Ela aparece uma vez só, e as outras
+condições entram com AND.

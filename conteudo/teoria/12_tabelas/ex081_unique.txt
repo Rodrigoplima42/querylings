@@ -1,0 +1,25 @@
+A dupla é que não pode se repetir
+
+Quando UNIQUE fica ao lado de uma coluna, ele fala só dela. No fim da
+tabela, com uma lista entre parênteses, ele fala da combinação: cada valor
+pode se repetir à vontade, desde que o conjunto seja novo.
+
+    CREATE TABLE cadeiras (
+        sala TEXT,
+        numero INTEGER,
+        UNIQUE (sala, numero)
+    );
+    INSERT INTO cadeiras VALUES ('A', 1), ('A', 2), ('B', 1);
+    SELECT COUNT(*) FROM cadeiras;   -- 3
+    INSERT INTO cadeiras VALUES ('A', 2);
+    -- erro: UNIQUE constraint failed: cadeiras.sala, cadeiras.numero
+
+Há duas cadeiras de número 1 e duas na sala A. Só não pode haver duas vezes
+a mesma cadeira na mesma sala.
+
+Escrever UNIQUE ao lado das duas colunas seria outra regra, bem mais dura:
+cada sala com uma cadeira só.
+
+Onde se erra: esquecer do NULL. Para o UNIQUE, um NULL nunca é igual a
+outro, e várias linhas podem ter o valor faltando. Se isso não faz sentido,
+some um NOT NULL.

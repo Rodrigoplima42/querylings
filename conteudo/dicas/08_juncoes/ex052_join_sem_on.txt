@@ -1,0 +1,5 @@
+O pedido 1 apareceu com todos os clientes.
+~
+Falta o ON, que diz qual cliente combina com qual pedido.
+~
+A última linha fica: JOIN clientes ON pedidos.cliente_id = clientes.id;

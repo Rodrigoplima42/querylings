@@ -1,0 +1,5 @@
+O banco se perdeu no começo da segunda linha.
+~
+Falta algo entre um par de parênteses e o próximo.
+~
+Escreva uma vírgula no fim das duas primeiras linhas de valores.

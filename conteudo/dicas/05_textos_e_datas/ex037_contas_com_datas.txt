@@ -1,0 +1,5 @@
+Datas são textos. Ao fazer contas com eles, o banco só aproveitou o ano.
+~
+O prazo é uma data: use DATE, como no exemplo, com '+14 days'.
+~
+A segunda conta é JULIANDAY(devolucao) - JULIANDAY(retirada).

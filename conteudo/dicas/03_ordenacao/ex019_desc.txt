@@ -1,0 +1,5 @@
+As palavras estão fora de ordem.
+~
+Primeiro a coluna, depois a direção.
+~
+A última linha fica: ORDER BY preco DESC;

@@ -1,0 +1,23 @@
+NULL não é um valor
+
+NULL é a marca de que o valor não é conhecido. Não é zero, nem um texto
+vazio: esses dois são valores.
+
+Se não sei a idade de duas pessoas, elas têm a mesma idade? Também não sei.
+É por isso que comparar com NULL não dá verdadeiro nem falso: dá NULL.
+
+    SELECT NULL = NULL;    -- NULL
+    SELECT NULL <> 5;      -- NULL
+    SELECT NULL IS NULL;   -- 1
+    SELECT '' IS NULL;     -- 0
+
+O WHERE só deixa passar o que é verdadeiro. Uma resposta "não sei" fica de
+fora, e por isso uma comparação com = NULL nunca traz nenhuma linha, nem dá
+erro.
+
+O IS NULL não compara: ele pergunta se o valor está faltando. Essa pergunta
+sempre tem resposta.
+
+Onde se erra: um programa que grava '' em vez de NULL quando a pessoa não
+preenche um campo. A coluna parece vazia nos dois casos, mas o IS NULL só
+acha um deles.

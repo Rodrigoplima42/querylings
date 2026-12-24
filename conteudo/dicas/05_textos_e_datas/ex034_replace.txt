@@ -1,0 +1,5 @@
+O traço já saiu. Falta o espaço.
+~
+O resultado de um REPLACE pode ser o texto de outro REPLACE.
+~
+Escreva REPLACE(REPLACE(telefone, '-', ''), ' ', '').

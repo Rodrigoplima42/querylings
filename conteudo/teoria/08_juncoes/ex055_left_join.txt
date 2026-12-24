@@ -1,0 +1,25 @@
+A tabela que não perde linhas
+
+No JOIN comum, a linha sem par some, seja de que lado for. Muitas vezes isso
+está errado: em uma lista de alunos com suas notas, quem ainda não fez a
+prova também é aluno.
+
+    -- alunos (id, nome)
+    --   1 | Lia
+    --   2 | Rui
+    -- notas (aluno_id, nota)
+    --   1 | 9
+    SELECT a.nome, n.nota
+    FROM alunos a LEFT JOIN notas n ON n.aluno_id = a.id;
+    -- Lia | 9
+    -- Rui | NULL
+
+"Esquerda" é a tabela escrita antes do LEFT JOIN. O NULL não está guardado
+em lugar nenhum: é o banco preenchendo o espaço do par que não existe.
+
+Existem também o RIGHT JOIN, que protege a tabela da direita, e o FULL JOIN,
+que protege as duas. O primeiro é raro, porque basta trocar a ordem das
+tabelas.
+
+Onde se erra: não notar o sumiço. O JOIN comum não avisa que deixou linhas
+de fora. Conte as linhas da tabela principal e compare com o resultado.

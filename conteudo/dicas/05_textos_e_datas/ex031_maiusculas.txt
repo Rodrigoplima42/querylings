@@ -1,0 +1,5 @@
+O e-mail está na tabela, mas escrito com algumas maiúsculas.
+~
+Compare a versão em minúsculas da coluna.
+~
+A última linha fica: WHERE LOWER(email) = 'carla@exemplo.com';

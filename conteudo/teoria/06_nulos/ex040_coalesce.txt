@@ -1,0 +1,23 @@
+O primeiro que não for NULL
+
+O COALESCE recebe uma lista de valores e devolve o primeiro que existe,
+lendo da esquerda para a direita. Se todos forem NULL, o resultado também é.
+
+    SELECT COALESCE(NULL, 'reserva');         -- reserva
+    SELECT COALESCE('dado', 'reserva');       -- dado
+    SELECT COALESCE(NULL, NULL, 'terceiro');  -- terceiro
+
+Com mais de dois, dá para montar uma ordem de preferência: o celular e, na
+falta dele, o telefone de casa e, na falta dos dois, um aviso.
+
+Ele não muda o que está guardado. O dado continua faltando na tabela, e isso
+é bom: um texto como "não informado" gravado de verdade passaria a contar
+como um valor em todas as outras consultas.
+
+O caminho contrário é o NULLIF, que transforma um valor em NULL:
+
+    SELECT NULLIF('', '');   -- NULL
+
+Onde se erra: esperar que ele cuide também dos textos vazios. Para o
+COALESCE, '' é um valor como outro qualquer. Combinar os dois resolve:
+COALESCE(NULLIF(nome, ''), 'sem nome').

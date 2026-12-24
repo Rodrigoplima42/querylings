@@ -1,0 +1,25 @@
+A coluna precisa estar limpa
+
+Um índice por data está em ordem de data. Se a consulta passa a coluna por
+uma função, o banco não sabe onde os resultados estariam nessa ordem, e lê
+tudo.
+
+    -- vendas (dia, valor)
+    --   2026-01-05 | 10
+    CREATE INDEX por_dia ON vendas (dia);
+    EXPLAIN QUERY PLAN
+    SELECT * FROM vendas WHERE STRFTIME('%Y', dia) = '2026';
+    -- SCAN vendas
+    EXPLAIN QUERY PLAN
+    SELECT * FROM vendas WHERE dia >= '2026-01-01' AND dia < '2027-01-01';
+    -- SEARCH vendas USING INDEX por_dia (dia>? AND dia<?)
+
+As duas consultas dão o mesmo resultado. Na segunda, a coluna aparece
+sozinha de um lado, e a conta foi feita no outro. Essa é a melhor saída,
+quando é possível.
+
+Quando não é, o índice pode guardar o resultado de uma expressão. Mas ele só
+serve se a consulta usar exatamente a mesma expressão.
+
+Onde se erra: contas inocentes. Em WHERE preco * 2 > 100, o índice do preço
+não é usado. Em WHERE preco > 100 / 2, é.

@@ -1,0 +1,5 @@
+Um 95 e um -1 entraram na tabela.
+~
+Acrescente um CHECK depois do tipo da coluna nota.
+~
+A linha certa é: nota REAL CHECK (nota BETWEEN 0 AND 10)

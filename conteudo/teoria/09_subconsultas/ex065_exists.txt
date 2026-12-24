@@ -1,0 +1,30 @@
+Existe ou não existe
+
+O EXISTS não quer saber o que a subconsulta devolve, só se devolve alguma
+linha. Achada a primeira, o banco para de procurar.
+
+    -- salas (nome)
+    --   A
+    --   B
+    -- aulas (sala, dia)
+    --   A | seg
+    --   A | qua
+    SELECT nome FROM salas s
+    WHERE EXISTS (SELECT 1 FROM aulas a WHERE a.sala = s.nome);
+    -- A
+
+A sala A tem duas aulas e apareceu uma vez. Como o IN, o EXISTS escolhe
+linhas, e não as multiplica.
+
+A resposta é sempre verdadeiro ou falso, nunca NULL. Por isso o contrário
+dele é confiável, mesmo com dados faltando:
+
+    SELECT EXISTS (SELECT 1 FROM aulas WHERE dia = 'sex');       -- 0
+    SELECT NOT EXISTS (SELECT 1 FROM aulas WHERE dia = 'sex');   -- 1
+
+Ele também aceita várias condições na ligação, o que o IN não faz com a
+mesma facilidade.
+
+Onde se erra: esquecer de ligar a subconsulta à linha de fora. Sem o a.sala
+= s.nome, a pergunta vira "existe alguma aula?", e a resposta é a mesma para
+todas as salas.

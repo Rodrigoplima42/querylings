@@ -1,0 +1,5 @@
+Falta um produto. Quanto ele custa?
+~
+A Caneca custa exatamente 30, e o > deixa o próprio 30 de fora.
+~
+A linha certa é: WHERE preco >= 30;

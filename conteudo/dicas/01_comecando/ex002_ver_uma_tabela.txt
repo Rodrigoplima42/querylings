@@ -1,0 +1,5 @@
+O banco diz que essa tabela não existe. Como ela se chama de verdade?
+~
+O nome está no plural.
+~
+A linha certa é: SELECT * FROM clientes;

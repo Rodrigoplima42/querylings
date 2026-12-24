@@ -1,0 +1,29 @@
+Uma junção de cada vez
+
+Um aluno faz vários cursos, e um curso tem vários alunos. Não dá para
+guardar isso em uma coluna. A saída é uma tabela no meio, em que cada linha
+é um par: este aluno, neste curso.
+
+    -- alunos (id, nome)
+    --   1 | Lia
+    --   2 | Rui
+    -- matriculas (aluno_id, curso_id)
+    --   1 | 20
+    --   2 | 10
+    -- cursos (id, titulo)
+    --   10 | Violão
+    --   20 | Dança
+    SELECT a.nome, c.titulo FROM alunos a
+    JOIN matriculas m ON m.aluno_id = a.id
+    JOIN cursos c ON c.id = m.curso_id;
+    -- Lia | Dança
+    -- Rui | Violão
+
+Leia em etapas. O primeiro JOIN forma linhas com o aluno e a matrícula. O
+segundo parte dessas linhas e acrescenta o curso.
+
+Cada ON liga a tabela que está chegando a uma das que já entraram. A do meio
+aparece nos dois, mesmo sem nenhuma coluna no SELECT.
+
+Onde se erra: pular a tabela do meio, comparando direto os ids das pontas.
+São numerações diferentes, e os pares saem ao acaso.

@@ -1,0 +1,21 @@
+Intervalos com BETWEEN
+
+x BETWEEN a AND b é um atalho para x >= a AND x <= b. É só isso, e tudo se
+explica por aí: os extremos entram, e a ordem importa.
+
+    SELECT 5 BETWEEN 1 AND 5;    -- 1
+    SELECT 3 BETWEEN 5 AND 1;    -- 0
+
+No segundo, o banco pergunta se 3 é maior ou igual a 5 e também menor ou
+igual a 1. Nenhum número consegue isso, e ele não avisa que os extremos
+estão trocados.
+
+O AND que aparece aqui faz parte do BETWEEN, e não liga duas condições.
+Depois dele, outro AND comum pode vir normalmente.
+
+Funciona também com textos e datas, sempre com os dois extremos incluídos.
+
+Onde se erra: datas com hora. BETWEEN '2026-01-01' AND '2026-01-31' perde o
+que aconteceu às 10h do dia 31, porque '2026-01-31 10:00' vem depois de
+'2026-01-31'. Nesse caso, prefira data >= '2026-01-01' AND data <
+'2026-02-01'.

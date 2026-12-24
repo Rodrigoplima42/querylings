@@ -1,0 +1,25 @@
+Uma agregação da outra
+
+"A média dos totais" pede duas contas, uma depois da outra. O banco não
+deixa escrever AVG(SUM(x)), porque as duas precisam de grupos diferentes. A
+primeira conta vira uma tabela, e a segunda parte dela.
+
+    -- jogos (nome, pontos)
+    --   Lia | 30
+    --   Lia | 50
+    --   Rui | 20
+    SELECT MAX(total) FROM (
+        SELECT nome, SUM(pontos) AS total FROM jogos GROUP BY nome
+    ) somas;
+    -- 80
+
+Para entender uma consulta assim, comece pela de dentro. Rode só ela e veja
+a tabela que sai. Para a de fora, é como se essa tabela existisse no banco,
+com as colunas nome e total.
+
+O apelido nas contas de dentro é obrigatório na prática: sem o AS total, a
+consulta de fora não teria como chamar a coluna.
+
+Onde se erra: tirar a média direto das linhas. Aqui, a média das linhas é
+33.3, e a média por pessoa é 50. As duas são médias, mas de coisas
+diferentes. Antes de escrever, complete a frase: média de quê, por quê?

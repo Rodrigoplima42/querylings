@@ -1,0 +1,5 @@
+O INTERSECT procura quem está nas duas listas, e não há ninguém assim.
+~
+Você quer a primeira lista, menos quem aparece na segunda.
+~
+Troque INTERSECT por EXCEPT.

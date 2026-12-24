@@ -1,0 +1,22 @@
+Funções dentro de funções
+
+O resultado de uma função é um valor, e pode ser entregue direto a outra. O
+banco resolve de dentro para fora, como em uma conta com parênteses.
+
+    SELECT LENGTH('  sol ');         -- 6
+    SELECT TRIM('  sol ');           -- sol
+    SELECT LENGTH(TRIM('  sol '));   -- 3
+
+O LENGTH conta caracteres, e espaço é um caractere. Uma letra com acento
+conta como um só.
+
+Existem também LTRIM, que limpa só o começo, e RTRIM, que limpa só o fim.
+Nenhum deles mexe nos espaços do meio do texto.
+
+Espaços sobrando são difíceis de ver em uma tabela na tela, e fazem uma
+comparação falhar sem motivo aparente. Se dois textos parecem iguais e o =
+diz que não são, compare o LENGTH dos dois.
+
+Onde se erra: limpar em uma coluna do SELECT e achar que a outra também
+ficou limpa. Cada expressão parte do valor original da tabela, e não do que
+a coluna ao lado calculou.

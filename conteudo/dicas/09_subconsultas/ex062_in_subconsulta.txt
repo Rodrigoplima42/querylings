@@ -1,0 +1,5 @@
+Davi e Elisa apareceram, mas nunca compraram nada.
+~
+A subconsulta traz os números dos pedidos. Quais números interessam aqui?
+~
+Troque o id da subconsulta por cliente_id.

@@ -1,0 +1,28 @@
+Quando repetir é informação
+
+Duas vendas de 10 reais são 20 reais, e não 10. Quando cada linha é um
+acontecimento, tirar as repetidas é perder dados.
+
+    -- caixa_1 (valor)
+    --   10
+    --   10
+    -- caixa_2 (valor)
+    --   10
+    --   30
+    SELECT SUM(valor) FROM
+        (SELECT valor FROM caixa_1 UNION SELECT valor FROM caixa_2) t;
+    -- 40
+    SELECT SUM(valor) FROM
+        (SELECT valor FROM caixa_1 UNION ALL SELECT valor FROM caixa_2) t;
+    -- 60
+
+O UNION simples não tira só o que se repete entre as duas tabelas. Ele tira
+também o que já se repetia dentro de cada uma.
+
+Além disso, ele precisa comparar todas as linhas para achar as iguais. O ALL
+dispensa esse trabalho. Por isso muita gente usa UNION ALL como padrão, e o
+UNION só quando quer mesmo a lista sem repetição.
+
+Onde se erra: um total que sai menor do que deveria, sem erro nenhum. Se a
+consulta tem um UNION antes da soma ou da contagem, ele é o primeiro
+suspeito.

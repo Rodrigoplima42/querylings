@@ -1,0 +1,23 @@
+O ponto e vírgula
+
+Para o banco, mudar de linha é o mesmo que um espaço. Uma consulta pode
+ficar em uma linha só ou espalhada em vinte. O que encerra um comando é o
+ponto e vírgula.
+
+    SELECT 'primeiro'; SELECT 'segundo';
+    -- primeiro
+    -- segundo
+
+São dois comandos na mesma linha, e cada um dá o seu próprio resultado. Sem
+o primeiro ponto e vírgula, o banco leria tudo como um comando só e pararia
+no segundo SELECT, que não faz sentido naquele lugar.
+
+Os comandos rodam na ordem em que aparecem, e um pode depender do que o
+anterior fez.
+
+Em muitos programas, o ponto e vírgula do último comando é opcional. Vale a
+pena escrevê-lo sempre: amanhã alguém acrescenta outro comando embaixo.
+
+Onde se erra: olhar só para a linha que a mensagem de erro aponta. Se ela é
+a primeira linha de um comando, o problema costuma ser o fim que faltou no
+comando anterior.

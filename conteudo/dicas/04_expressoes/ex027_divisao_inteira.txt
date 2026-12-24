@@ -1,0 +1,5 @@
+Dividir 210 por 50 dá 4.2, e não 4.
+~
+paginas e 50 são inteiros. Transforme um deles em um número com ponto.
+~
+Escreva 50.0 no lugar de 50.

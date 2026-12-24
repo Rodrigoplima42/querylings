@@ -1,0 +1,26 @@
+A consulta que se atualiza
+
+Uma view guarda a pergunta, e uma tabela guarda a resposta. Quem consulta a
+view recebe sempre os dados de agora.
+
+    -- jogos (nome, pontos)
+    --   Lia | 30
+    --   Rui | 80
+    CREATE TABLE copia AS SELECT COUNT(*) AS n FROM jogos;
+    CREATE VIEW ao_vivo AS SELECT COUNT(*) AS n FROM jogos;
+    INSERT INTO jogos VALUES ('Bia', 55);
+    SELECT copia.n, ao_vivo.n FROM copia, ao_vivo;
+    -- 2 | 3
+
+A cópia parou no tempo. Às vezes é o que se quer, como em um fechamento de
+mês.
+
+A view serve para não repetir uma consulta complicada em dez lugares. Se a
+regra muda, muda em um lugar só. Também serve para mostrar parte de uma
+tabela, sem as colunas que nem todos devem ver.
+
+No SELECT, ela se comporta como uma tabela: aceita WHERE, JOIN e ORDER BY.
+
+Onde se erra: esperar que ela deixe a consulta mais rápida. A conta é
+refeita a cada uso. Alguns bancos têm a view materializada, que guarda o
+resultado, mas precisa ser atualizada.

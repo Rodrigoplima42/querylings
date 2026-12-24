@@ -1,0 +1,26 @@
+Apagar linhas, colunas e tabelas
+
+São três pedidos diferentes, com três comandos. O DELETE tira linhas, e a
+tabela continua lá, mesmo vazia. Para esvaziar uma coluna, usa-se UPDATE com
+NULL. Para acabar com a tabela, DROP TABLE.
+
+    -- pets (nome, idade)
+    --   Mel | 3
+    --   Bob | 15
+    --   Tom | 8
+    DELETE FROM pets WHERE idade > 10;
+    UPDATE pets SET idade = NULL WHERE nome = 'Tom';
+    SELECT * FROM pets;
+    -- Mel | 3
+    -- Tom | NULL
+
+O asterisco do SELECT quer dizer "todas as colunas". Como o DELETE sempre
+leva a linha inteira, não há o que escolher, e o banco estranha o sinal.
+
+Muitos sistemas nem apagam. Eles marcam a linha com uma coluna como ativo ou
+apagado_em, e as consultas a ignoram. Assim o histórico fica, e um engano
+tem volta.
+
+Onde se erra: confiar em "eu desfaço depois". Fora de uma transação, o que
+foi apagado só volta com uma cópia de segurança. Rode antes um SELECT com o
+mesmo WHERE.

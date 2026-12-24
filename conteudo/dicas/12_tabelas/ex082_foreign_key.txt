@@ -1,0 +1,5 @@
+O banco não deixou apagar o álbum, porque duas músicas apontam para ele.
+~
+Diga, na coluna album_id, o que fazer quando o álbum for apagado.
+~
+A linha certa é: album_id INTEGER REFERENCES albuns (id) ON DELETE CASCADE

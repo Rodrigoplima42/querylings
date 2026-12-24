@@ -1,0 +1,5 @@
+Os produtos que já existem ficariam com o quê nessa coluna?
+~
+Dê um valor padrão.
+~
+Acrescente DEFAULT 0 no fim do ALTER TABLE.

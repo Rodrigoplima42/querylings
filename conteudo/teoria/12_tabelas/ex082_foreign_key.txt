@@ -1,0 +1,25 @@
+A referência que não pode quebrar
+
+Se uma música diz que é do álbum 9 e não existe álbum 9, o dado está
+quebrado. A chave estrangeira impede isso dos dois lados: ao gravar uma
+linha que aponta para o nada, e ao apagar uma linha para a qual alguém
+aponta.
+
+    CREATE TABLE times (id INTEGER PRIMARY KEY, nome TEXT);
+    CREATE TABLE atletas (nome TEXT, time_id INTEGER REFERENCES times (id));
+    INSERT INTO times VALUES (1, 'Azul');
+    INSERT INTO atletas VALUES ('Lia', 1);
+    INSERT INTO atletas VALUES ('Rui', 9);
+    -- erro: FOREIGN KEY constraint failed
+    DELETE FROM times WHERE id = 1;
+    -- erro: FOREIGN KEY constraint failed
+
+O que fazer ao apagar o time é uma decisão sua. O normal é recusar, como
+acima. O CASCADE apaga também os atletas, e o ON DELETE SET NULL os deixa
+sem time.
+
+A escolha depende do sentido: os itens somem com o pedido, mas os atletas
+não somem com o time.
+
+Onde se erra: pôr CASCADE em tudo. Um DELETE pequeno pode levar, em
+silêncio, linhas de muitas tabelas. Use onde uma coisa é parte da outra.

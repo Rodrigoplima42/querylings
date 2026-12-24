@@ -1,0 +1,27 @@
+Colunas calculadas
+
+Uma coluna do resultado não precisa existir na tabela. Pode ser qualquer
+expressão, e o banco a calcula de novo para cada linha, com os valores
+daquela linha.
+
+    -- salas (nome, largura, comprimento)
+    --   Sol | 3 | 5
+    --   Lua | 4 | 4
+    SELECT nome, largura * comprimento AS area FROM salas;
+    -- Sol | 15
+    -- Lua | 16
+
+Nada disso é guardado: a tabela continua com as três colunas dela. É melhor
+assim. Se a área fosse guardada, alguém poderia mudar a largura e esquecer
+de corrigi-la.
+
+A ordem das contas é a da matemática: multiplicação e divisão antes de soma
+e subtração, com parênteses para mudar isso. O sinal % dá o resto da
+divisão.
+
+    SELECT 2 + 3 * 4;     -- 14
+    SELECT (2 + 3) * 4;   -- 20
+    SELECT 17 % 5;        -- 2
+
+Onde se erra: esquecer o AS. A conta funciona, mas a coluna fica com um nome
+escolhido pelo banco, em geral a própria conta escrita por extenso.

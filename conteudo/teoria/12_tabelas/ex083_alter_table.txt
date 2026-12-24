@@ -1,0 +1,27 @@
+Mudando uma tabela em uso
+
+Uma tabela criada hoje vai precisar de outra coluna amanhã. O ALTER TABLE
+muda o desenho sem perder os dados.
+
+    -- pets (nome)
+    --   Mel
+    ALTER TABLE pets ADD COLUMN cor TEXT;
+    ALTER TABLE pets RENAME COLUMN nome TO apelido;
+    SELECT * FROM pets;
+    -- apelido | cor
+    -- Mel | NULL
+
+As linhas que já existiam ficam com NULL na coluna nova. Se ela não aceita
+NULL, o banco não sabe o que pôr nelas, e recusa:
+
+    ALTER TABLE pets ADD COLUMN peso REAL NOT NULL;
+    -- erro: Cannot add a NOT NULL column with default value NULL
+
+O valor padrão resolve, porque vale também para as linhas antigas.
+
+No SQLite, o ALTER TABLE também tira colunas e renomeia a tabela, mas não
+muda o tipo de uma coluna. Para isso, cria-se uma tabela nova, copia-se tudo
+e troca-se o nome.
+
+Onde se erra: renomear uma coluna e esquecer dos programas. Todas as
+consultas que usam o nome antigo param na mesma hora.

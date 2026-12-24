@@ -1,0 +1,5 @@
+Ninguém disse qual era o id, e ele ficou NULL.
+~
+Acrescente duas palavras depois de id INTEGER.
+~
+A linha certa é: id INTEGER PRIMARY KEY,

@@ -1,0 +1,5 @@
+Curitiba e Recife aparecem duas vezes.
+~
+Falta uma palavra depois do SELECT.
+~
+A primeira linha fica: SELECT DISTINCT cidade

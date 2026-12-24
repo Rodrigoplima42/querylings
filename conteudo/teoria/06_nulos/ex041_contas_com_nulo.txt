@@ -1,0 +1,24 @@
+O NULL se espalha
+
+Quanto é um número desconhecido mais 1? Também é desconhecido. Uma conta com
+NULL dá NULL, e o mesmo vale para juntar textos e para quase todas as
+funções.
+
+    SELECT 10 + NULL;          -- NULL
+    SELECT 0 * NULL;           -- NULL
+    SELECT 'oi ' || NULL;      -- NULL
+    SELECT UPPER(NULL);        -- NULL
+
+É uma escolha honesta: o banco prefere não responder a dar um número errado.
+Mas, em uma conta com cinco colunas, basta uma vazia para o total da linha
+sumir.
+
+A solução é decidir o que a falta significa e dizer isso com o COALESCE, em
+volta da coluna que pode faltar, antes da conta. Um desconto que não existe
+é 0. Já uma temperatura que não foi medida não é 0, e trocá-la estragaria a
+média.
+
+    SELECT 10 + COALESCE(NULL, 0);   -- 10
+
+Onde se erra: pôr o COALESCE em volta da conta toda. Em COALESCE(preco +
+frete, 0), a falta do frete zera também o preço.

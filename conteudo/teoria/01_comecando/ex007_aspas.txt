@@ -1,0 +1,25 @@
+Textos e nomes
+
+O SQL usa os dois tipos de aspas para coisas diferentes. As simples criam um
+texto, um valor. As duplas cercam um nome, de coluna ou de tabela, e só
+fazem falta quando o nome tem espaço, acento ou é uma palavra do SQL.
+
+    SELECT 'maio' AS "mês atual";
+    -- mês atual
+    -- maio
+
+    SELECT "maio";
+    -- erro: no such column: "maio" - should this be a string literal...
+
+Na segunda consulta, o banco procurou uma coluna chamada maio, e ainda
+perguntou se não era para ser um texto. E se o próprio texto tiver uma aspa
+simples? Escreva duas seguidas, que valem por uma:
+
+    SELECT 'copo d''água';   -- copo d'água
+
+O MySQL, por costume antigo, aceita textos entre aspas duplas, e o SQLite
+também aceitava. O padrão da linguagem é o que está aqui, e funciona em
+todos.
+
+Onde se erra: trazer o hábito de linguagens em que os dois tipos de aspas
+dão no mesmo. Em SQL, a pergunta é sempre: isto é um valor ou é um nome?

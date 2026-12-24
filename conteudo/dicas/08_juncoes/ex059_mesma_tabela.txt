@@ -1,0 +1,5 @@
+Está ao contrário: Helena, a presidente, apareceu como funcionária de outros.
+~
+Quem guarda o número do chefe é o funcionário f.
+~
+O ON fica: ON chefe.id = f.chefe_id;

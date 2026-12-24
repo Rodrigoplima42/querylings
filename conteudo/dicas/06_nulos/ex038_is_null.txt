@@ -1,0 +1,5 @@
+Não veio ninguém, mas Bruno e Davi não têm e-mail.
+~
+Troque o = pela forma própria para NULL.
+~
+A última linha fica: WHERE email IS NULL;

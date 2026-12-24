@@ -1,0 +1,22 @@
+Partes de uma data são textos
+
+O STRFTIME monta um texto com as partes da data que você pedir. Os códigos
+com % são trocados pelos valores, e o resto do formato aparece como está.
+
+    SELECT STRFTIME('%d/%m/%Y', '2026-08-04');   -- 04/08/2026
+    SELECT STRFTIME('%m', '2026-08-04');         -- 08
+    SELECT STRFTIME('%m', '2026-08-04') = 8;     -- 0
+    SELECT STRFTIME('%m', '2026-08-04') = '08';  -- 1
+
+O resultado é sempre um texto, mesmo quando só tem algarismos. E no SQLite
+um texto nunca é igual a um número, nem quando os dois parecem o mesmo.
+
+Se você precisa fazer contas ou comparar com um número, converta antes:
+
+    SELECT CAST(STRFTIME('%m', '2026-08-04') AS INTEGER);   -- 8
+
+O nome dessa função muda em cada banco. No PostgreSQL, por exemplo, é
+TO_CHAR ou EXTRACT.
+
+Onde se erra: trocar %m por %M. A primeira é o mês, e a segunda, os minutos,
+que em uma data sem hora são sempre 00.

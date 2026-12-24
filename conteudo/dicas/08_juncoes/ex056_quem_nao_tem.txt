@@ -1,0 +1,5 @@
+Quem não tem pedido não tem um pedido de número 0: não tem número nenhum.
+~
+Como se pergunta se um valor é NULL?
+~
+A última linha fica: WHERE p.id IS NULL;

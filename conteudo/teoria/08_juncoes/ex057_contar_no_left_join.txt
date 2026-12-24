@@ -1,0 +1,29 @@
+A linha que não é um par
+
+No LEFT JOIN, uma linha sem par aparece uma vez, com NULL do outro lado.
+Para o COUNT(*), que conta linhas, ela vale 1. E aí quem não tem nada fica
+com um.
+
+    -- donos (id, nome)
+    --   1 | Lia
+    --   2 | Rui
+    -- gatos (nome, dono_id)
+    --   Mel | 1
+    --   Tom | 1
+    SELECT d.nome, COUNT(*), COUNT(g.nome)
+    FROM donos d LEFT JOIN gatos g ON g.dono_id = d.id
+    GROUP BY d.id;
+    -- Lia | 2 | 2
+    -- Rui | 1 | 0
+
+O COUNT com uma coluna ignora os NULL, e por isso dá 0 para Rui. A coluna
+precisa ser da tabela da direita: as da esquerda estão sempre preenchidas.
+
+Com o SUM acontece outra coisa. Sem nada para somar, ele dá NULL, e um
+COALESCE resolve.
+
+Repare no GROUP BY pelo id, e não pelo nome. Dois donos podem se chamar Rui,
+e pelo nome eles virariam uma pessoa só.
+
+Onde se erra: testar só com quem tem par. Nesse caso os dois COUNT dão o
+mesmo número, e o engano não aparece.

@@ -1,0 +1,5 @@
+Todos os preços subiram, até o da Garrafa.
+~
+Falta dizer em qual linha mexer.
+~
+Acrescente WHERE nome = 'Mochila' antes do ponto e vírgula.

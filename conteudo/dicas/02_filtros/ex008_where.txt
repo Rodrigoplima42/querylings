@@ -1,0 +1,5 @@
+Vieram todos os produtos. Falta dizer quais você quer.
+~
+Acrescente um WHERE depois do FROM. Cuidado com o ponto e vírgula: ele vai para o fim.
+~
+A última linha fica: WHERE categoria = 'cozinha';

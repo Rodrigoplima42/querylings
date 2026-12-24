@@ -1,0 +1,26 @@
+Ordem com critério de desempate
+
+Uma lista telefônica é ordenada pelo sobrenome e, entre sobrenomes iguais,
+pelo nome. O ORDER BY com duas colunas faz o mesmo: a segunda só é
+consultada quando a primeira empata.
+
+    -- jogos (nome, pontos)
+    --   Rui | 80
+    --   Lia | 80
+    --   Bia | 90
+    SELECT nome, pontos FROM jogos ORDER BY pontos, nome;
+    -- Lia | 80
+    -- Rui | 80
+    -- Bia | 90
+
+Cada coluna tem a sua própria direção. Em ORDER BY a DESC, b, o DESC vale só
+para a, e b continua crescente. Para inverter as duas, escreva DESC nas
+duas.
+
+Sem desempate, a ordem entre os empatados não é garantida. Isso parece um
+detalhe, até o dia em que a lista é dividida em páginas e a mesma pessoa
+aparece em duas delas.
+
+Onde se erra: achar que a segunda coluna ordena tudo de novo. Ela só mexe
+dentro de cada grupo de empate, e se a primeira nunca se repete, a segunda
+não faz nada.

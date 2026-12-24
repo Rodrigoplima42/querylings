@@ -1,0 +1,5 @@
+Os dois números saíram iguais, mas dois clientes não têm e-mail.
+~
+Diga ao segundo COUNT qual coluna olhar.
+~
+A segunda conta é COUNT(email).

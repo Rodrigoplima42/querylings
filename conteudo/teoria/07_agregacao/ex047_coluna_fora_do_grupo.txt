@@ -1,0 +1,24 @@
+O que pode ficar no SELECT
+
+Depois do GROUP BY, cada linha do resultado representa um grupo inteiro. Só
+faz sentido mostrar o que tem um valor único por grupo: a própria coluna do
+grupo, ou uma agregação.
+
+    -- jogos (nome, mes, pontos)
+    --   Lia | jan | 30
+    --   Lia | fev | 50
+    --   Rui | jan | 80
+    SELECT nome, COUNT(*), MAX(pontos) FROM jogos GROUP BY nome;
+    -- Lia | 2 | 50
+    -- Rui | 1 | 80
+
+E se você pedisse também o mês? Lia tem dois, e a linha dela só tem espaço
+para um. O PostgreSQL e outros recusam a consulta. O SQLite escolhe um dos
+meses e segue em frente, com uma cara de resultado certo.
+
+Se o detalhe faz falta, há dois caminhos: colocá-lo no GROUP BY, o que cria
+mais grupos, ou resumi-lo com uma função como MIN ou MAX.
+
+Onde se erra: aceitar o que veio porque não deu erro. Para cada coluna do
+SELECT, pergunte se ela está no GROUP BY ou dentro de uma função. Se não
+está em nenhum dos dois, algo está errado.

@@ -1,0 +1,26 @@
+Gravando o resultado de uma consulta
+
+O INSERT precisa de linhas, e há duas formas de dá-las: escrever os valores,
+com VALUES, ou pedir a uma consulta. É uma ou outra, nunca as duas.
+
+    -- pets (nome, idade)
+    --   Mel | 3
+    --   Bob | 15
+    CREATE TABLE idosos (nome TEXT, desde INTEGER);
+    INSERT INTO idosos (nome, desde)
+    SELECT nome, idade - 10 FROM pets WHERE idade > 10;
+    SELECT * FROM idosos;
+    -- Bob | 5
+
+O que conta é a posição: a primeira coluna do SELECT vai para a primeira da
+lista. Os nomes podem ser diferentes, e contas são bem-vindas.
+
+O resultado é uma cópia. Se Bob mudar de idade em pets, a tabela idosos não
+fica sabendo.
+
+É assim que se arquivam dados antigos, por exemplo: copia-se para outra
+tabela e depois se apaga da original, tudo na mesma transação.
+
+Onde se erra: rodar duas vezes para testar. As linhas entram de novo, e a
+tabela fica com tudo em dobro. Uma chave que não permita repetição evita
+isso.

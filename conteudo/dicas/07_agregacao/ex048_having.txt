@@ -1,0 +1,5 @@
+Na hora do WHERE, os grupos ainda não existem.
+~
+Troque o WHERE por HAVING e mude-o de lugar.
+~
+As duas últimas linhas ficam: GROUP BY categoria e HAVING COUNT(*) > 1;

@@ -1,0 +1,5 @@
+Bruno Sá tem 8 caracteres, contando o espaço do meio, e não 10.
+~
+O LENGTH está medindo o nome original, ainda com os espaços.
+~
+Uma função pode ficar dentro da outra: LENGTH(TRIM(nome))

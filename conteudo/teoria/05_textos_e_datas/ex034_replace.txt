@@ -1,0 +1,22 @@
+Trocar e apagar pedaços
+
+O REPLACE procura um pedaço exato e o troca em todos os lugares onde
+aparece. Os três valores são o texto, o que sai e o que entra.
+
+    SELECT REPLACE('banana', 'a', 'o');    -- bonono
+    SELECT REPLACE('1.250,00', '.', '');   -- 1250,00
+    SELECT REPLACE('Banana', 'b', 'x');    -- Banana
+
+O segundo apaga, porque '' é um texto sem nada. O terceiro não troca nada:
+aqui, maiúsculas e minúsculas são diferentes.
+
+Cada chamada cuida de um pedaço só. Para tirar dois sinais, use o resultado
+de uma como texto da outra. Para ler, comece pela de dentro:
+
+    SELECT REPLACE(REPLACE('a+b=c', '+', ' '), '=', ' ');   -- a b c
+
+Limpar assim é útil para comparar dados digitados de jeitos diferentes, como
+documentos e telefones com e sem pontuação.
+
+Onde se erra: confundir com UPDATE. Em um SELECT, o REPLACE só muda o que
+aparece, e o dado guardado continua como estava.

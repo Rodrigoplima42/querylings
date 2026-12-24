@@ -1,0 +1,27 @@
+A lista feita por outra consulta
+
+O IN aceita uma lista escrita à mão ou uma consulta de uma coluna só. Com a
+consulta, a lista está sempre em dia: se os dados mudam, ela muda junto.
+
+    -- filmes (titulo, diretor)
+    --   Maré  | Rui
+    --   Duna  | Bia
+    --   Volta | Rui
+    -- premios (premiado)
+    --   Rui
+    --   Rui
+    SELECT titulo FROM filmes
+    WHERE diretor IN (SELECT premiado FROM premios);
+    -- Maré
+    -- Volta
+
+Rui está duas vezes nos prêmios, e cada filme apareceu uma vez só. O IN
+pergunta apenas se está ou não na lista. Um JOIN no lugar dele formaria dois
+pares para cada filme, e traria linhas repetidas.
+
+Daí a escolha: se você precisa mostrar algo da outra tabela, use JOIN. Se
+ela serve só para escolher, use IN.
+
+Onde se erra: a coluna do SELECT de dentro. Ela precisa ser do mesmo tipo de
+coisa que a coluna de fora. O banco compara quaisquer dois números, e não
+avisa que um é de cliente e o outro, de pedido.

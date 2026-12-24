@@ -1,0 +1,5 @@
+O banco entendeu que o nome é só "preco" e se perdeu no resto.
+~
+Um nome sem aspas não pode ter espaços.
+~
+Escreva preco_com_desconto, com _ no lugar dos espaços.

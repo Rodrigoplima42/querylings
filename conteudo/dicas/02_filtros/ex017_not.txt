@@ -1,0 +1,7 @@
+Vieram todos. A Caneca, da cozinha, passou porque é diferente de papelaria.
+~
+Com o OR, basta uma das duas ser verdadeira, e sempre uma é.
+~
+Diga que a categoria não está na lista com os dois nomes.
+~
+A linha certa é: WHERE categoria NOT IN ('papelaria', 'cozinha');

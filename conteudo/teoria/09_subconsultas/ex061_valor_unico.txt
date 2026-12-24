@@ -1,0 +1,29 @@
+Uma consulta que vale um valor
+
+Uma consulta que devolve uma linha e uma coluna é, na prática, um valor.
+Entre parênteses, ela pode ficar onde caberia um número ou um texto.
+
+    -- jogos (nome, pontos)
+    --   Lia | 30
+    --   Rui | 80
+    --   Bia | 55
+    SELECT nome FROM jogos
+    WHERE pontos = (SELECT MAX(pontos) FROM jogos);
+    -- Rui
+
+Por que não comparar direto com MAX(pontos)? Porque o WHERE olha uma linha
+de cada vez, e o maior só existe depois de olhar todas. A subconsulta
+resolve isso com uma segunda leitura da tabela, feita antes.
+
+Ela também serve no SELECT, para mostrar a distância até um total:
+
+    SELECT nome, (SELECT MAX(pontos) FROM jogos) - pontos FROM jogos;
+    -- Lia | 50
+    -- Rui | 0
+    -- Bia | 25
+
+Se a consulta de dentro não achar nenhuma linha, ela vale NULL.
+
+Onde se erra: uma subconsulta que devolve várias linhas no lugar de um
+valor. O SQLite usa a primeira, calado. Outros bancos dão erro, o que é mais
+seguro.

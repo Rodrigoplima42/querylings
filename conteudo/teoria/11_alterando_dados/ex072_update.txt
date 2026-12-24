@@ -1,0 +1,25 @@
+O UPDATE olha linha por linha
+
+Para cada linha que passa no WHERE, o banco calcula o lado direito do SET
+com os valores que ela tem agora e grava o resultado na coluna. Por isso
+pontos = pontos + 1 faz sentido: não é uma equação, é uma ordem.
+
+    -- jogos (nome, pontos)
+    --   Lia | 30
+    --   Rui | 80
+    UPDATE jogos SET pontos = pontos * 2 WHERE pontos < 50;
+    SELECT * FROM jogos;
+    -- Lia | 60
+    -- Rui | 80
+
+Sem o WHERE, todas as linhas passam. O banco não avisa, porque às vezes é
+isso mesmo que se quer.
+
+Um hábito que salva: escreva primeiro um SELECT com o WHERE que você
+pretende usar. Se vierem as linhas certas, troque o começo por UPDATE.
+
+Em uma tabela de verdade, prefira o id no WHERE. O nome pode se repetir, e
+dois produtos mudariam juntos.
+
+Onde se erra: rodar o mesmo UPDATE duas vezes. Com preco = 50, nada de mau
+acontece. Com preco = preco + 10, o aumento é dado de novo.

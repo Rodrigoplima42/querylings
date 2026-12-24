@@ -1,0 +1,5 @@
+Bruno e Davi aparecem com NULL.
+~
+Use o COALESCE com dois valores: a coluna e o texto.
+~
+Escreva COALESCE(email, 'sem e-mail') AS contato.

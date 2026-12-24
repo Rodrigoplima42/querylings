@@ -1,0 +1,29 @@
+Olhando para a linha vizinha
+
+Em uma consulta comum, cada linha só enxerga a si mesma. O LAG e o LEAD
+trazem o valor de uma vizinha. Quem é a vizinha depende do ORDER BY do OVER,
+que por isso não pode faltar.
+
+    -- medidas (mes, altura)
+    --   1 | 70
+    --   2 | 73
+    --   3 | 75
+    SELECT mes, altura, LAG(altura) OVER (ORDER BY mes) AS antes,
+        LEAD(altura) OVER (ORDER BY mes) AS depois FROM medidas;
+    -- 1 | 70 | NULL | 73
+    -- 2 | 73 | 70 | 75
+    -- 3 | 75 | 73 | NULL
+
+Nas pontas não há vizinha, e o resultado é NULL. Uma conta com ele também dá
+NULL, o que é honesto: não há com o que comparar.
+
+As duas aceitam mais dois valores: a distância, em linhas, e o que usar nas
+pontas.
+
+    SELECT mes, LAG(altura, 2, 0) OVER (ORDER BY mes) FROM medidas;
+    -- 1 | 0
+    -- 2 | 0
+    -- 3 | 70
+
+Onde se erra: ler "linha anterior" como "dia anterior". Se faltar um dia na
+tabela, o LAG traz o último que existe, mesmo que seja de uma semana antes.

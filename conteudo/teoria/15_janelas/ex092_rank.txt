@@ -1,0 +1,30 @@
+Três jeitos de numerar
+
+As três funções só diferem quando há empate.
+
+    -- corrida (nome, segundos)
+    --   Lia | 51
+    --   Rui | 55
+    --   Bia | 55
+    --   Teo | 58
+    SELECT nome,
+        ROW_NUMBER() OVER (ORDER BY segundos, nome) AS linha,
+        RANK() OVER (ORDER BY segundos) AS rank,
+        DENSE_RANK() OVER (ORDER BY segundos) AS denso
+    FROM corrida;
+    -- Lia | 1 | 1 | 1
+    -- Bia | 2 | 2 | 2
+    -- Rui | 3 | 2 | 2
+    -- Teo | 4 | 4 | 3
+
+O RANK é o das competições: com dois em segundo lugar, o próximo é o quarto.
+Ele diz quantos chegaram na frente, mais 1.
+
+O DENSE_RANK conta valores diferentes: qual é o terceiro melhor tempo? Já o
+ROW_NUMBER serve quando você precisa de exatamente uma linha por número.
+
+Nenhum é o certo. A pergunta é que decide: em um empate, o que deve
+aparecer?
+
+Onde se erra: testar sem empates. Os três dão os mesmos números, e a escolha
+errada passa.

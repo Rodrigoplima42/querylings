@@ -1,0 +1,5 @@
+O índice tem ANA@exemplo.com, e a consulta procura a versão em minúsculas.
+~
+Entre os parênteses do índice cabe uma função, igual à do WHERE.
+~
+A linha certa é: CREATE INDEX contatos_por_email ON contatos (LOWER(email));

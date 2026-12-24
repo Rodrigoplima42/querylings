@@ -1,0 +1,28 @@
+A consulta que alimenta a si mesma
+
+O WITH RECURSIVE tem duas partes. A primeira dá as linhas do começo. A
+segunda recebe as linhas da volta anterior e produz as da próxima. Quando
+uma volta não produz nada, acabou.
+
+    WITH RECURSIVE dobros (n) AS (
+        SELECT 1
+        UNION ALL
+        SELECT n * 2 FROM dobros WHERE n < 10
+    )
+    SELECT n FROM dobros;
+    -- 1
+    -- 2
+    -- 4
+    -- 8
+    -- 16
+
+O 16 apareceu porque o WHERE testa o valor que entra na volta, e não o que
+sai: 8 é menor que 10, e por isso ainda gerou mais um. Depois, 16 não passa,
+e nada mais sai.
+
+Isso serve para criar linhas que não existem em tabela nenhuma, como todos
+os dias de um mês. Com um LEFT JOIN a partir delas, os dias sem venda também
+aparecem.
+
+Onde se erra: esquecer a condição de parada. A consulta não termina nunca.
+Um LIMIT na consulta final serve de proteção enquanto você testa.

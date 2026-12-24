@@ -1,0 +1,5 @@
+Os dias não acabam nunca: depois do dia 5 vem o 6, depois o 7...
+~
+Só deve haver um próximo dia enquanto o atual for menor que o último.
+~
+Acrescente depois de FROM dias: WHERE dia < '2026-01-05'

@@ -1,0 +1,5 @@
+O banco reclama do segundo SELECT, mas ele está certo. O problema vem antes.
+~
+Falta terminar o primeiro comando.
+~
+Escreva um ponto e vírgula depois de autores.

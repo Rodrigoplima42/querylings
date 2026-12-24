@@ -1,0 +1,28 @@
+O apelido sem AS
+
+O AS, que dá nome a uma coluna, é opcional. Duas palavras separadas só por
+um espaço já são lidas como "a coluna e o apelido dela". Por isso, esquecer
+uma vírgula não dá erro: muda o sentido.
+
+    -- filmes (titulo, ano)
+    --   Maré  | 2001
+    --   Duna  | 2021
+    SELECT titulo ano FROM filmes;
+    -- ano
+    -- Maré
+    -- Duna
+
+A primeira linha acima é o nome da coluna. O resultado tem uma coluna só,
+chamada ano, e o que há dentro dela são os títulos.
+
+A pista está em contar as colunas do resultado. Se veio uma a menos do que
+você pediu, falta uma vírgula.
+
+Também existe o engano contrário: uma vírgula depois da última coluna, logo
+antes do FROM. Esse o banco percebe, porque esperava mais uma coluna e achou
+outra palavra:
+
+    SELECT titulo, FROM filmes;   -- erro: near "FROM": syntax error
+
+Onde se erra: escrever o apelido sem o AS de propósito. Funciona, mas quem
+lê fica na dúvida se faltou uma vírgula. Com o AS, a intenção fica clara.

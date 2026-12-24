@@ -1,0 +1,5 @@
+A média é da turma toda. De qual aluno seria o número da primeira coluna?
+~
+Tire do SELECT a coluna que não faz sentido para o grupo.
+~
+A primeira linha fica: SELECT materia, ROUND(AVG(nota), 1) AS media

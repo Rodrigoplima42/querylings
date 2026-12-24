@@ -1,0 +1,5 @@
+O segundo ON compara o número do produto com o número do pedido.
+~
+Quem sabe qual produto foi vendido é a tabela itens.
+~
+O segundo JOIN fica: JOIN produtos ON produtos.id = itens.produto_id

@@ -1,0 +1,5 @@
+O banco está procurando uma coluna chamada Recife.
+~
+Recife é um texto. Como se escreve um texto em SQL?
+~
+A linha certa é: WHERE cidade = 'Recife';

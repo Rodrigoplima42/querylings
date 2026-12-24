@@ -1,0 +1,26 @@
+Janelas separadas
+
+O PARTITION BY está para o OVER como o GROUP BY está para a consulta: ele
+separa as linhas em montes. A diferença é que nenhuma linha some.
+
+    -- provas (turma, aluno, nota)
+    --   A | Lia | 9
+    --   A | Rui | 5
+    --   B | Bia | 6
+    SELECT aluno, nota, AVG(nota) OVER (PARTITION BY turma) AS media
+    FROM provas;
+    -- Lia | 9 | 7.0
+    -- Rui | 5 | 7.0
+    -- Bia | 6 | 6.0
+
+Cada aluno vê a média da própria turma. Com GROUP BY, sairiam duas linhas,
+uma por turma, e os nomes se perderiam.
+
+A mesma consulta pode ter várias janelas diferentes: uma por turma, outra
+vazia, para a escola toda. Cada função tem o seu OVER.
+
+Antes das janelas, isso era feito com uma subconsulta correlacionada. O
+resultado é o mesmo, mas a janela costuma ser mais curta e mais rápida.
+
+Onde se erra: não lembrar que os NULL formam um grupo. As pessoas sem turma
+seriam comparadas entre si, como se fossem de uma turma só.

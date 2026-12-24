@@ -1,0 +1,30 @@
+Uma tabela embaixo da outra
+
+O JOIN aumenta a largura: mais colunas em cada linha. O UNION aumenta a
+altura: mais linhas, com as mesmas colunas.
+
+    -- alunos (nome)
+    --   Lia
+    --   Rui
+    -- professores (nome)
+    --   Rui
+    --   Ada
+    SELECT nome FROM alunos UNION SELECT nome FROM professores
+    ORDER BY nome;
+    -- Ada
+    -- Lia
+    -- Rui
+
+Rui está nas duas tabelas e apareceu uma vez, porque o UNION compara as
+linhas inteiras e tira as repetidas.
+
+As colunas são casadas pela posição: a primeira com a primeira, a segunda
+com a segunda. O nome não importa, e o banco não percebe se você trocou a
+ordem. O que ele percebe é uma quantidade diferente, e a mensagem diz que os
+dois lados não têm o mesmo número de colunas.
+
+O ORDER BY aparece uma vez só, no fim, e vale para o conjunto todo.
+
+Onde se erra: precisar de uma coluna que só existe em um dos lados. Complete
+o outro com um valor fixo, como SELECT nome, 'aluno'. De quebra, dá para
+saber de onde veio cada linha.

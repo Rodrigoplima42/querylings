@@ -1,0 +1,26 @@
+Nomes repetidos entre tabelas
+
+Depois do JOIN, as colunas das duas tabelas estão disponíveis ao mesmo
+tempo. Se só uma delas tem a coluna, o nome sozinho basta. Se as duas têm, o
+banco não escolhe por você:
+
+    -- times (id, nome)
+    --   1 | Azul
+    -- atletas (nome, time_id)
+    --   Lia | 1
+    SELECT nome FROM atletas JOIN times ON time_id = id;
+    -- erro: ambiguous column name: nome
+    SELECT a.nome, t.nome AS time
+    FROM atletas a JOIN times t ON a.time_id = t.id;
+    -- nome | time
+    -- Lia | Azul
+
+A mensagem quer dizer "nome de coluna ambíguo". O apelido da tabela vale na
+consulta inteira, até no SELECT, que vem escrito antes dele.
+
+Um bom costume é pôr o apelido em todas as colunas quando há mais de uma
+tabela. Assim, a consulta não quebra no dia em que a outra tabela ganhar uma
+coluna com o mesmo nome.
+
+Onde se erra: dar o apelido e continuar usando o nome completo. Depois de
+FROM atletas a, a tabela só se chama a, e atletas.nome dá erro.

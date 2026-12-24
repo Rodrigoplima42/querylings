@@ -1,0 +1,26 @@
+A conta sem perder as linhas
+
+Uma agregação comum esmaga as linhas: entram dez, sai uma. Mas perguntas
+como "quanto por cento do total é cada venda?" precisam da linha e do total
+ao mesmo tempo.
+
+    -- gastos (item, valor)
+    --   luz   | 100
+    --   água  | 60
+    --   gás   | 40
+    SELECT item, valor * 100 / SUM(valor) OVER () AS pct FROM gastos;
+    -- luz | 50
+    -- água | 30
+    -- gás | 20
+
+O OVER muda o papel da função. Ela calcula sobre um conjunto de linhas, a
+janela, e escreve o resultado em cada uma, sem juntar nada.
+
+Os parênteses vazios querem dizer "todas as linhas do resultado". Isso é
+depois do WHERE: o que foi filtrado não entra no total.
+
+SUM, COUNT, AVG, MIN e MAX aceitam o OVER, e há funções que só existem com
+ele, como você verá a seguir.
+
+Onde se erra: esquecer o OVER. O SQLite devolve uma linha só, com o total
+certo e um item escolhido ao acaso. Quase todos os outros bancos recusam.

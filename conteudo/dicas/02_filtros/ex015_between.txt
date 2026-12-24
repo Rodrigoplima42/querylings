@@ -1,0 +1,5 @@
+Não veio nenhum livro. Existe um número maior que 220 e menor que 150?
+~
+O primeiro número do BETWEEN é o menor.
+~
+A linha certa é: WHERE paginas BETWEEN 150 AND 220;

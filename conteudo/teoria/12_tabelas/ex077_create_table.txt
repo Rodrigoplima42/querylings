@@ -1,0 +1,28 @@
+O desenho de uma tabela
+
+Criar uma tabela é decidir que perguntas ela vai poder responder. Cada
+coluna tem um nome e um tipo, e as definições são separadas por vírgula. A
+última não leva vírgula.
+
+    CREATE TABLE pets (nome TEXT, idade INTEGER, peso REAL);
+    INSERT INTO pets VALUES ('Mel', 3, 4);
+    SELECT * FROM pets;
+    -- nome | idade | peso
+    -- Mel | 3 | 4.0
+
+O peso foi gravado como 4.0, porque a coluna é REAL.
+
+O SQLite é relaxado com os tipos. Um texto que não parece número entra em
+uma coluna INTEGER sem reclamação. Os outros bancos recusam, e o SQLite
+também, se você escrever STRICT depois do parêntese final.
+
+Ele também aceita tipos com várias palavras. Por isso uma vírgula esquecida
+não dá erro na criação: a coluna seguinte vira parte do tipo da anterior, e
+some.
+
+    CREATE TABLE notas (aluno TEXT valor REAL);
+    INSERT INTO notas VALUES ('Lia', 9);
+    -- erro: table notas has 1 columns but 2 values were supplied
+
+Onde se erra: procurar o problema na linha que deu erro. O INSERT está
+certo, e quem está errada é a criação.

@@ -1,0 +1,5 @@
+A consulta entre parênteses ficou sem nome.
+~
+O resto do comando a chama de folha.
+~
+A primeira linha fica: WITH folha AS (

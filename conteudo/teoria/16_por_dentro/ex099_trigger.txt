@@ -1,0 +1,27 @@
+Quando o banco age sozinho
+
+Um gatilho tem três partes: o momento, BEFORE ou AFTER; o acontecimento,
+INSERT, UPDATE ou DELETE; e os comandos, entre BEGIN e END.
+
+    -- pets (nome, peso)
+    --   Mel | 4
+    CREATE TABLE historico (nome TEXT, antes REAL, depois REAL);
+    CREATE TRIGGER anotar AFTER UPDATE ON pets
+    BEGIN
+        INSERT INTO historico VALUES (OLD.nome, OLD.peso, NEW.peso);
+    END;
+    UPDATE pets SET peso = 5 WHERE nome = 'Mel';
+    SELECT * FROM historico;
+    -- Mel | 4.0 | 5.0
+
+Ele roda uma vez para cada linha afetada. Em um INSERT só existe NEW, em um
+DELETE só existe OLD, e em um UPDATE existem os dois.
+
+NEW e OLD têm as colunas da tabela vigiada, a que vem depois do ON. Se os
+comandos mexem em outra tabela, o WHERE precisa ligar uma à outra.
+
+Tudo acontece dentro do mesmo comando: se o gatilho falha, a mudança que o
+disparou também é desfeita.
+
+Onde se erra: esconder regras demais neles. Quem lê o programa vê um INSERT
+e não imagina que o estoque mudou. Use pouco, e documente.

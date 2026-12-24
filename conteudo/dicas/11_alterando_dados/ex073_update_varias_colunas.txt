@@ -1,0 +1,5 @@
+A devolução ficou 0, e o nome não mudou.
+~
+O AND transformou tudo em uma pergunta só, e a resposta dela foi guardada na devolução.
+~
+Troque o AND por uma vírgula.

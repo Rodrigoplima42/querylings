@@ -1,0 +1,5 @@
+Um dos livros não tem autor conhecido.
+~
+Tire o NULL da lista, com um WHERE na subconsulta.
+~
+A subconsulta fica: (SELECT autor_id FROM livros WHERE autor_id IS NOT NULL)

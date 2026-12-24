@@ -1,0 +1,5 @@
+Veio só um número de cada telefone.
+~
+A contagem começou antes da primeira posição.
+~
+Troque o 0 por 1.

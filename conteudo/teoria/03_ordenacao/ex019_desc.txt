@@ -1,0 +1,29 @@
+Crescente e decrescente
+
+Cada coluna do ORDER BY pode ter uma direção escrita logo depois dela: ASC,
+de ascendente, ou DESC, de descendente. O ASC é o normal, e quase ninguém o
+escreve.
+
+    -- jogos (nome, pontos)
+    --   Lia | 30
+    --   Rui | 80
+    --   Bia | 55
+    SELECT nome FROM jogos ORDER BY pontos DESC;
+    -- Rui
+    -- Bia
+    -- Lia
+
+A direção vem depois porque é um complemento da coluna, como em "por pontos,
+do maior para o menor". Escrita antes, o banco toma ASC pelo nome de uma
+coluna e estranha a palavra seguinte:
+
+    SELECT nome FROM jogos ORDER BY ASC pontos;
+    -- erro: near "pontos": syntax error
+
+Pense na pergunta para escolher: "os mais caros", "os mais recentes" e "os
+maiores" pedem DESC. "Os mais baratos" e "os mais antigos" ficam sem nada.
+
+Com textos, DESC vai de Z a A.
+
+Onde se erra: esquecer o DESC em um ranking. A consulta não dá erro, e o
+último colocado aparece em primeiro.

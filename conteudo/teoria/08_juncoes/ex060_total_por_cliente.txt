@@ -1,0 +1,29 @@
+O tamanho do grupo
+
+Depois das junções, o banco tem uma tabela larga, com uma linha para cada
+par encontrado. O GROUP BY age sobre ela, e o que você põe nele responde:
+uma linha do resultado é o quê?
+
+    -- lojas (id, nome)
+    --   1 | Sol
+    --   2 | Mar
+    -- vendas (loja_id, dia, valor)
+    --   1 | seg | 10
+    --   1 | ter | 20
+    --   2 | seg | 50
+    SELECT l.nome, SUM(v.valor) AS total
+    FROM lojas l JOIN vendas v ON v.loja_id = l.id
+    GROUP BY l.id;
+    -- Sol | 30
+    -- Mar | 50
+
+Uma linha é uma loja. Agrupando por loja e dia, seria uma loja em um dia, e
+o total ficaria repartido.
+
+Se um nome aparece mais de uma vez onde você esperava uma só, o grupo está
+pequeno demais. Procure no GROUP BY a coluna que separa o que devia estar
+junto.
+
+Onde se erra: juntar tabelas demais antes de somar. Se cada venda tem dois
+pagamentos, ela ocupa duas linhas depois do JOIN, e o seu valor é somado em
+dobro. Nesse caso, some antes, em uma subconsulta.

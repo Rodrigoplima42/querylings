@@ -1,0 +1,23 @@
+Somando dias
+
+Uma data é um texto, e com textos não se faz conta. Quando você soma 14 a
+'2026-03-05', o SQLite aproveita só o número do começo, 2026, e o resultado
+é 2040.
+
+    SELECT '2026-03-05' + 14;              -- 2040
+    SELECT DATE('2026-01-30', '+3 days');  -- 2026-02-02
+    SELECT DATE('2026-03-15', 'start of month', '-1 day');   -- 2026-02-28
+
+A função DATE conhece o calendário: sabe o tamanho de cada mês e os anos
+bissextos. Os ajustes são aplicados em ordem, um depois do outro, como no
+último exemplo.
+
+Para saber a distância entre duas datas, o JULIANDAY dá a cada dia um número
+corrido. A diferença entre dois deles é a quantidade de dias:
+
+    SELECT JULIANDAY('2026-03-01') - JULIANDAY('2026-02-01');   -- 28.0
+
+O resultado tem casas decimais porque a hora também conta.
+
+Onde se erra: esquecer que cada banco tem as suas funções de data. A ideia é
+sempre a mesma, mas os nomes mudam muito.

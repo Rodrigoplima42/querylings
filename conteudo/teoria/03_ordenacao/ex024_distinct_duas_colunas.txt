@@ -1,0 +1,25 @@
+Repetida é a linha, não a coluna
+
+O DISTINCT compara as linhas do resultado, já com todas as colunas que você
+pediu. Duas linhas só contam como repetidas se forem iguais em tudo.
+
+    -- jogos (nome, pontos)
+    --   Lia | 30
+    --   Lia | 50
+    --   Lia | 50
+    SELECT DISTINCT nome, pontos FROM jogos;
+    -- Lia | 30
+    -- Lia | 50
+    SELECT DISTINCT nome FROM jogos;
+    -- Lia
+
+Cada coluna a mais no SELECT é mais um motivo para duas linhas serem
+diferentes. Com o id na lista, por exemplo, nada se repete, e o DISTINCT não
+tira nenhuma.
+
+E se você quiser um nome por linha, mas também os pontos dele? Aí é preciso
+decidir quais: os maiores, os últimos, a soma? O DISTINCT não sabe escolher.
+Essa é uma pergunta para o GROUP BY, que aparece mais adiante.
+
+Onde se erra: acrescentar uma coluna "só para conferir" e ver as repetidas
+voltarem. A consulta não quebrou: a pergunta é que mudou.

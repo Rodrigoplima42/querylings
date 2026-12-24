@@ -1,0 +1,5 @@
+Vieram todos os pedidos. O banco comparou letra por letra, e '2' vem depois de '0'.
+~
+Escreva a data no mesmo formato da tabela.
+~
+A última linha fica: WHERE data >= '2026-03-01';

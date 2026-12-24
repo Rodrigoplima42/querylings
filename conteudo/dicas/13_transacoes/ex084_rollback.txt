@@ -1,0 +1,5 @@
+O COMMIT confirmou o estrago.
+~
+Troque-o pelo comando que desfaz.
+~
+A linha certa é: ROLLBACK;

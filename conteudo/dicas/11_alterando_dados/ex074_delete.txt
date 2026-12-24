@@ -1,0 +1,5 @@
+O DELETE não escolhe colunas.
+~
+Tire o *.
+~
+A linha certa é: DELETE FROM produtos WHERE estoque = 0;

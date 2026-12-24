@@ -1,0 +1,25 @@
+CASE: a primeira que servir
+
+O CASE é o "se" do SQL. Ele devolve um valor, e por isso cabe em qualquer
+lugar onde caberia um valor: no SELECT, no ORDER BY, dentro de uma soma.
+
+As condições são lidas de cima para baixo, e a primeira verdadeira encerra a
+leitura. As de baixo nem são olhadas.
+
+    SELECT CASE
+        WHEN 35 >= 30 THEN 'quente'
+        WHEN 35 >= 20 THEN 'ameno'
+        ELSE 'frio'
+    END;
+    -- quente
+
+As duas primeiras são verdadeiras para 35, mas só a de cima vale. Com elas
+trocadas, a resposta seria ameno, e quente nunca apareceria.
+
+Daí a regra: a condição mais exigente vem primeiro. Graças à ordem, você
+também não precisa repetir limites, como "maior que 20 e menor que 30".
+
+O ELSE pega o que sobrou. Sem ele, o que não servir em nada vira NULL.
+
+Onde se erra: esquecer o END, que fecha o CASE. O AS, com o nome da coluna,
+vem depois dele.

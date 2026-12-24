@@ -1,0 +1,23 @@
+Colando textos
+
+O operador || junta dois textos em um. Ele não põe espaço nenhum por conta
+própria: se você quer um, precisa escrevê-lo.
+
+    SELECT 'boa' || 'tarde';           -- boatarde
+    SELECT 'boa' || ' ' || 'tarde';    -- boa tarde
+    SELECT 'sala ' || 12;              -- sala 12
+
+No último, o número virou texto sozinho. Já o + é só para contas. O SQLite
+tenta transformar os textos em números e, quando não consegue, usa 0:
+
+    SELECT 'boa' + 'tarde';   -- 0
+
+Um resultado 0 no lugar de um texto é a marca desse engano. Outros bancos
+dão erro, o que é até melhor.
+
+Vários bancos têm também uma função CONCAT, que faz o mesmo. O MySQL, por
+padrão, só tem ela, porque lá o || quer dizer OR.
+
+Onde se erra: juntar uma coluna que pode estar vazia. Se uma das partes é
+NULL, o resultado inteiro é NULL, e a frase some. O COALESCE, que vem mais
+adiante, resolve.

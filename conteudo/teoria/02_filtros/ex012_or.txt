@@ -1,0 +1,24 @@
+OR e o "e" do português
+
+Em português, dizemos "quero os filmes de 2001 e os de 2021". Mas o WHERE
+pergunta a cada linha, uma de cada vez: este filme é de 2001? Ou é de 2021?
+Nenhum filme é dos dois anos ao mesmo tempo, e por isso o "e" da frase vira
+OR.
+
+    -- filmes (titulo, ano)
+    --   Maré  | 2001
+    --   Serra | 2010
+    --   Duna  | 2021
+    SELECT titulo FROM filmes WHERE ano = 2001 AND ano = 2021;
+    -- nenhuma linha
+    SELECT titulo FROM filmes WHERE ano = 2001 OR ano = 2021;
+    -- Maré
+    -- Duna
+
+O OR não exclui: se os dois lados forem verdadeiros, a linha também entra, e
+uma vez só.
+
+Onde se erra: abreviar o segundo lado, como em ano = 2001 OR 2021. O banco
+não entende "ano igual a um ou a outro". Ele avalia 2021 sozinho e, no
+SQLite, qualquer número diferente de 0 conta como verdadeiro. Resultado:
+todas as linhas entram, sem erro nenhum.

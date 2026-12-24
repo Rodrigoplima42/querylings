@@ -1,0 +1,5 @@
+Rita Campos não tem livro, mas aparece com 1.
+~
+Conte uma coluna de livros: nela, a linha sem par tem NULL e não é contada.
+~
+A conta fica: COUNT(l.id)

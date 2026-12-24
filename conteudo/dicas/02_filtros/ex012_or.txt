@@ -1,0 +1,6 @@
+Não veio ninguém. Uma mesma pessoa mora em Manaus e em Belém ao mesmo tempo?
+~
+Em português dizemos "os de Manaus e os de Belém", mas para cada linha a pergunta é outra:
+ela é de Manaus ou de Belém?
+~
+Troque AND por OR.

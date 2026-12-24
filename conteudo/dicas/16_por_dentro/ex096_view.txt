@@ -1,0 +1,5 @@
+O estoque da papelaria foi zerado, mas o Caderno e a Caneta continuam lá.
+~
+CREATE TABLE ... AS faz uma cópia, que não acompanha as mudanças.
+~
+Troque TABLE por VIEW.

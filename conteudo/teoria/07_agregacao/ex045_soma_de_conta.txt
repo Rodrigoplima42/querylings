@@ -1,0 +1,27 @@
+A conta de cada linha, e depois a soma
+
+O que está dentro dos parênteses do SUM é calculado em cada linha, e só
+então os resultados são somados. O que está fora é calculado uma vez, com o
+total pronto.
+
+    -- telhas (cor, caixas, por_caixa)
+    --   azul  | 2 | 10
+    --   verde | 3 | 100
+    SELECT SUM(caixas * por_caixa) FROM telhas;        -- 320
+    SELECT SUM(caixas) * SUM(por_caixa) FROM telhas;   -- 550
+
+O primeiro faz 2 vezes 10, mais 3 vezes 100. O segundo soma tudo antes e
+multiplica as caixas azuis pela quantidade das verdes, o que não quer dizer
+nada.
+
+A pergunta que ajuda é: esta conta faz sentido para uma linha sozinha? Se
+faz, ela vai dentro.
+
+Cabe qualquer expressão ali, até um CASE, que permite somar só parte das
+linhas:
+
+    SELECT SUM(CASE WHEN cor = 'azul' THEN caixas ELSE 0 END) FROM telhas;
+    -- 2
+
+Onde se erra: testar com quantidade 1 em todas as linhas. Nesse caso, somar
+só o preço dá o mesmo resultado, e o engano só aparece depois.

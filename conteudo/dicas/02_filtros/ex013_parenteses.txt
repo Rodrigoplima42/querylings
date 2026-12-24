@@ -1,0 +1,7 @@
+O Farol Apagado é de 1998 e apareceu.
+~
+O banco leu assim: romance de qualquer ano, ou policial de 2012 em diante.
+~
+Ponha entre parênteses as duas condições de gênero.
+~
+A linha certa é: WHERE (genero = 'romance' OR genero = 'policial') AND ano >= 2012;

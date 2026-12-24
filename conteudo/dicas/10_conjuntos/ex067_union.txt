@@ -1,0 +1,5 @@
+A primeira consulta tem uma coluna, e a segunda, duas.
+~
+O e-mail não faz parte do pedido.
+~
+A última linha fica: SELECT cidade FROM clientes;

@@ -1,0 +1,5 @@
+A Caneca custa 30, mas foram duas.
+~
+Multiplique dentro dos parênteses do SUM.
+~
+A conta fica: SUM(quantidade * preco)

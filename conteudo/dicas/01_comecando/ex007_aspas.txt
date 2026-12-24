@@ -1,0 +1,5 @@
+O banco procurou uma coluna chamada Bom dia, e não achou.
+~
+Troque as aspas duplas por aspas simples.
+~
+A linha certa é: SELECT 'Bom dia' AS saudacao;

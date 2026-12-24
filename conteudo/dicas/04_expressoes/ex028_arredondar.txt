@@ -1,0 +1,5 @@
+O arredondamento levou os centavos junto.
+~
+Diga ao ROUND quantas casas você quer.
+~
+Escreva ROUND(preco / 3, 2).

@@ -1,0 +1,27 @@
+Exigir e preencher
+
+As duas regras respondem a perguntas diferentes. NOT NULL: pode faltar?
+DEFAULT: e se ninguém disser nada?
+
+    CREATE TABLE pedidos (
+        prato TEXT NOT NULL,
+        mesa INTEGER NOT NULL DEFAULT 0
+    );
+    INSERT INTO pedidos (prato) VALUES ('sopa');
+    SELECT * FROM pedidos;
+    -- sopa | 0
+    INSERT INTO pedidos (mesa) VALUES (4);
+    -- erro: NOT NULL constraint failed: pedidos.prato
+
+O valor padrão só entra quando a coluna não é citada. Um NULL escrito de
+propósito não é trocado por ele, e o NOT NULL o recusa:
+
+    INSERT INTO pedidos VALUES ('sopa', NULL);
+    -- erro: NOT NULL constraint failed: pedidos.mesa
+
+O padrão também pode ser calculado. CURRENT_TIMESTAMP, por exemplo, anota a
+hora em que a linha foi criada.
+
+Onde se erra: deixar tudo aceitar NULL "por enquanto". Cada coluna assim
+obriga todas as consultas a pensar no que fazer com a falta. Comece com NOT
+NULL e tire só onde a falta é mesmo possível.

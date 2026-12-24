@@ -1,0 +1,5 @@
+O pedido 1 tem dois produtos, mas 12 unidades ao todo.
+~
+COUNT conta as linhas. Aqui, é preciso somar o que está escrito nelas.
+~
+Troque COUNT por SUM.

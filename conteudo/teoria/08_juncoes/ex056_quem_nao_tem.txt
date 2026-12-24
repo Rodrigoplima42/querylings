@@ -1,0 +1,28 @@
+Encontrando o que falta
+
+Perguntas com "nunca" ou "nenhum" são difíceis porque a resposta não está
+escrita em lugar algum. Não existe uma linha dizendo "Rui não fez a prova".
+É preciso notar a ausência.
+
+O LEFT JOIN transforma a ausência em algo visível: um NULL. Basta filtrar
+por ele.
+
+    -- alunos (id, nome)
+    --   1 | Lia
+    --   2 | Rui
+    -- notas (id, aluno_id, nota)
+    --   1 | 1 | 9
+    SELECT a.nome FROM alunos a
+    LEFT JOIN notas n ON n.aluno_id = a.id
+    WHERE n.aluno_id IS NULL;
+    -- Rui
+
+Primeiro a junção acontece, com todos os alunos. Só depois o WHERE olha para
+as linhas prontas e fica com as que não acharam par.
+
+Teste uma coluna que nunca é NULL na tabela da direita, como a chave ou a
+coluna usada no ON. Se testasse a nota, um aluno com a prova ainda não
+corrigida entraria também.
+
+Onde se erra: usar o JOIN comum com IS NULL. Quem não tem par já foi embora
+na junção, e não sobra ninguém para o WHERE achar.

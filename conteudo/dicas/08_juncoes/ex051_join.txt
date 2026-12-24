@@ -1,0 +1,5 @@
+Vieram poucos livros, e com os autores trocados.
+~
+O número do livro não tem nada a ver com o número do autor. Qual coluna do livro guarda o autor?
+~
+A última linha fica: JOIN autores ON livros.autor_id = autores.id;

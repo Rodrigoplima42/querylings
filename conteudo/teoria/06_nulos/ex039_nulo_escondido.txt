@@ -1,0 +1,25 @@
+Três respostas possíveis
+
+Em SQL, uma condição tem três respostas: verdadeiro, falso e NULL, que é
+"não sei". O WHERE e o ON só aceitam a primeira.
+
+    SELECT 5 <> 1;               -- 1
+    SELECT NULL <> 1;            -- NULL
+    SELECT NOT (NULL = 1);       -- NULL
+    SELECT NULL OR 1;            -- 1
+
+O terceiro surpreende: negar "não sei" continua sendo "não sei". Assim, uma
+linha com NULL pode ficar fora de uma consulta e também do contrário dela.
+As duas metades não somam o total.
+
+O último mostra a saída. Se um dos lados do OR é verdadeiro, o resultado é
+verdadeiro, seja lá o que for o outro. Basta uma segunda condição que cuide
+dos que faltam.
+
+O SQLite e o PostgreSQL têm ainda o IS DISTINCT FROM, que trata o NULL como
+um valor comum:
+
+    SELECT NULL IS DISTINCT FROM 1;   -- 1
+
+Onde se erra: não notar o sumiço. Sempre que usar <> ou NOT em uma coluna
+que pode ter NULL, pergunte onde aquelas linhas devem ficar.

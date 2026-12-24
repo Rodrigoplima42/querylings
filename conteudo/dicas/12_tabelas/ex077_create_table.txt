@@ -1,0 +1,5 @@
+O banco criou a tabela com uma coluna só: sem uma vírgula, tudo virou parte do tipo dela.
+~
+As colunas são separadas por vírgula, e a última não leva nenhuma.
+~
+Escreva uma vírgula depois de titulo TEXT e outra depois de ano INTEGER.

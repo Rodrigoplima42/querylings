@@ -1,0 +1,26 @@
+Valores sem repetição
+
+Uma coluna como estado ou categoria se repete em muitas linhas. O DISTINCT
+responde "quais existem?", em vez de "qual é o de cada linha?".
+
+    -- filmes (titulo, ano)
+    --   Maré  | 2001
+    --   Duna  | 2021
+    --   Volta | 2021
+    SELECT DISTINCT ano FROM filmes ORDER BY ano;
+    -- 2001
+    -- 2021
+
+Ele age depois do WHERE e antes do ORDER BY: escolhe as linhas, tira as
+repetidas e então ordena.
+
+Para achar repetidas, o banco precisa comparar as linhas umas com as outras,
+e isso custa tempo em tabelas grandes. Use quando a repetição não interessa,
+e não por garantia.
+
+Aliás, um DISTINCT colocado só para "sumir com umas linhas repetidas"
+costuma esconder outro problema, como uma junção mal feita.
+
+Onde se erra: escrever o DISTINCT como se fosse uma função de uma coluna, em
+SELECT DISTINCT(ano), titulo. Os parênteses não mudam nada: ele continua
+valendo para o ano e o título juntos, que é o assunto do próximo exercício.

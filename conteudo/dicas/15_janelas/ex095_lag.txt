@@ -1,0 +1,5 @@
+Do dia 1 para o dia 2 as vendas subiram 50, e isso deveria aparecer no dia 2.
+~
+A conta está comparando com o dia seguinte.
+~
+Troque LEAD por LAG.

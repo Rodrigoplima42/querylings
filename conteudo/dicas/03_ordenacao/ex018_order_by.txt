@@ -1,0 +1,5 @@
+As linhas estão em ordem alfabética.
+~
+O ORDER BY precisa citar a coluna do ano.
+~
+A última linha fica: ORDER BY ano;

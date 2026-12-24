@@ -1,0 +1,22 @@
+Dois tipos de comentário
+
+O banco joga os comentários fora antes de entender o comando. Eles existem
+para as pessoas, e há dois tipos:
+
+    -- vai até o fim da linha
+    /* pode ocupar
+       várias linhas */
+    SELECT 1 /* no meio */ + 1;   -- 2
+
+O primeiro é o mais comum. O segundo serve para desligar um trecho grande de
+uma vez, ou um pedaço no meio da linha.
+
+Desligar uma linha para testar é um hábito útil, e por isso muita gente põe
+uma coluna em cada linha: assim dá para tirar uma delas com dois traços. O
+cuidado é com a vírgula, que sai junto.
+
+Um bom comentário diz o motivo, e não repete o comando. "Sem os cancelados,
+a pedido do financeiro" ajuda mais do que "filtra os cancelados".
+
+Onde se erra: esquecer uma linha desligada depois do teste. A consulta
+continua funcionando, e o dado que falta só é notado muito depois.

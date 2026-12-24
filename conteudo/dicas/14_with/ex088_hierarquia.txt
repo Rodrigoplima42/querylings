@@ -1,0 +1,7 @@
+A cada volta, veio a própria Sônia de novo.
+~
+Deve entrar na lista quem tem como chefe alguém que já está nela.
+~
+O JOIN certo é: JOIN equipe ON f.chefe_id = equipe.id
+~
+O WHERE equipe.nivel < 5 só estava ali para a consulta parar. Pode apagá-lo.

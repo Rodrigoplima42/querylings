@@ -1,0 +1,30 @@
+A janela que cresce
+
+Com um ORDER BY dentro do OVER, a janela de cada linha vai do começo até
+ela. A da primeira tem uma linha, a da segunda tem duas, e assim por diante.
+O SUM sobre isso é o saldo de um extrato.
+
+    -- extrato (dia, valor)
+    --   1 | 100
+    --   2 | -30
+    --   3 | 50
+    SELECT dia, SUM(valor) OVER (ORDER BY dia) AS saldo,
+        MAX(valor) OVER (ORDER BY dia) AS recorde FROM extrato;
+    -- 1 | 100 | 100
+    -- 2 | 70 | 100
+    -- 3 | 120 | 100
+
+O tamanho da janela também pode ser escrito. Com ROWS, ela conta linhas, e
+serve para médias móveis:
+
+    SELECT dia, SUM(valor) OVER
+        (ORDER BY dia ROWS BETWEEN 1 PRECEDING AND CURRENT ROW)
+    FROM extrato;
+    -- 1 | 100
+    -- 2 | 70
+    -- 3 | 20
+
+Um acumulado que recomeça a cada mês pede também um PARTITION BY.
+
+Onde se erra: dias repetidos. Sem o ROWS, linhas empatadas na ordem entram
+juntas, e as duas mostram o mesmo acumulado.

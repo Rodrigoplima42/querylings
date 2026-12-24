@@ -1,0 +1,29 @@
+Montando uma consulta grande
+
+Ninguém escreve uma consulta grande de uma vez. Ela é feita em etapas, e
+cada etapa é conferida antes da próxima.
+
+Comece decidindo o que é uma linha do resultado: um mês, um cliente, uma
+loja. Isso define o GROUP BY. Depois monte o FROM e os JOIN, e olhe as
+linhas ainda sem agrupar. Só então agregue.
+
+    -- notas (numero, dia)
+    --   1 | seg
+    --   2 | seg
+    -- linhas (nota, valor)
+    --   1 | 10
+    --   1 | 20
+    --   2 | 5
+    SELECT dia, COUNT(*), COUNT(DISTINCT numero), SUM(valor)
+    FROM notas JOIN linhas ON nota = numero GROUP BY dia;
+    -- seg | 3 | 2 | 35
+
+O COUNT(*) contou linhas da junção, e não notas. Sempre que uma tabela tem
+vários pares, as linhas da outra se repetem.
+
+O que depende do total pronto, como a comparação com o grupo anterior, fica
+para uma etapa seguinte, com WITH.
+
+Onde se erra: confiar em um relatório só porque ele rodou. Escolha um grupo
+pequeno, faça a conta à mão e compare. Uma consulta errada não avisa: ela
+devolve números bonitos.

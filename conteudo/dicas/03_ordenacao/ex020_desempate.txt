@@ -1,0 +1,5 @@
+Olhe Rafael e Tânia, que ganham o mesmo.
+~
+O segundo DESC faz os nomes virem de trás para frente.
+~
+A última linha fica: ORDER BY salario DESC, nome;

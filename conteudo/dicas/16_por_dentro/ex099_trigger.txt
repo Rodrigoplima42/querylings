@@ -1,0 +1,5 @@
+Foram vendidos 4 cadernos, e quem perdeu estoque foi a Agenda.
+~
+O 7 é o número do pedido, e não o do produto.
+~
+O WHERE fica: WHERE id = NEW.produto_id;

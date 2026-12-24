@@ -1,0 +1,5 @@
+O STRFTIME devolve um texto, e o 5 é um número.
+~
+O mês vem sempre com dois números.
+~
+Compare com '05', entre aspas simples.

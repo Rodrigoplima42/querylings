@@ -1,0 +1,24 @@
+Como o banco procura
+
+Procurar um nome em uma lista fora de ordem exige ler tudo. Em uma lista
+ordenada, dá para abrir no meio e descartar metade a cada passo: em um
+milhão de linhas, uns vinte passos bastam. Um índice é essa lista ordenada,
+guardada à parte, com o lugar de cada linha.
+
+    -- pets (nome, idade)
+    --   Mel | 3
+    EXPLAIN QUERY PLAN SELECT * FROM pets WHERE nome = 'Mel';
+    -- SCAN pets
+    CREATE INDEX pets_nome ON pets (nome);
+    EXPLAIN QUERY PLAN SELECT * FROM pets WHERE nome = 'Mel';
+    -- SEARCH pets USING INDEX pets_nome (nome=?)
+
+O índice só ajuda quem pergunta pela coluna dele. Uma busca pela idade
+continuaria lendo tudo.
+
+A chave primária e as colunas UNIQUE já têm o seu. Os outros candidatos são
+as colunas que aparecem sempre no WHERE e no ON.
+
+Onde se erra: criar um índice para cada coluna. Cada INSERT precisa
+atualizar todos eles. Crie quando uma consulta estiver lenta, e confira o
+plano antes e depois.

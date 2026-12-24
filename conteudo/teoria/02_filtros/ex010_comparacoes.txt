@@ -1,0 +1,24 @@
+Comparações e o valor do limite
+
+Uma comparação sempre responde verdadeiro ou falso. O SQLite mostra isso
+como 1 e 0, e dá para experimentar sem tabela nenhuma:
+
+    SELECT 5 > 3;       -- 1
+    SELECT 5 > 5;       -- 0
+    SELECT 5 >= 5;      -- 1
+    SELECT 5 <> 3;      -- 1
+    SELECT 'b' > 'a';   -- 1
+
+A única diferença entre > e >= é o próprio limite. "Mais de 5" deixa o 5 de
+fora, e "5 ou mais" o inclui. Palavras como "a partir de", "no mínimo" e
+"até" incluem o limite.
+
+Para "diferente", o SQL usa <>. Quase todos os bancos aceitam também !=,
+comum em outras linguagens.
+
+Textos também são comparados, pela ordem das letras. É o que permite pedir
+nomes de A a M, por exemplo.
+
+Onde se erra: escrever => no lugar de >=. O sinal de igual vem sempre
+depois. E, na dúvida sobre o limite, procure no resultado uma linha que
+tenha exatamente aquele valor.

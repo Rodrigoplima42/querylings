@@ -1,0 +1,27 @@
+Juntar é combinar linhas
+
+Repetir o nome do autor em cada livro seria um convite ao erro: um dia
+alguém corrige em um lugar e esquece dos outros. Por isso cada coisa fica na
+sua tabela, e uma guarda só o número da outra.
+
+Para mostrar as duas juntas, o JOIN testa os pares de linhas e fica com
+aqueles em que o ON é verdadeiro.
+
+    -- cidades (nome, uf_id)
+    --   Belém  | 7
+    --   Olinda | 4
+    -- estados (id, sigla)
+    --   4 | PE
+    --   7 | PA
+    SELECT cidades.nome, estados.sigla
+    FROM cidades JOIN estados ON cidades.uf_id = estados.id;
+    -- Belém | PA
+    -- Olinda | PE
+
+De um lado do ON fica o número guardado, e do outro, a identidade da linha
+procurada. A coluna que aponta para outra tabela se chama chave estrangeira,
+e quase sempre termina em _id.
+
+Onde se erra: comparar o id de uma com o id da outra. Os números existem dos
+dois lados, e por isso saem pares, sem erro. Mas a cidade número 4 não tem
+nada a ver com o estado número 4.

@@ -1,0 +1,7 @@
+A conta está certa, só não pode ficar no WHERE.
+~
+Comece com: WITH numeradas AS ( ... )
+~
+Dentro dele, selecione loja, dia, valor e a conta com o nome posicao, tudo de vendas.
+~
+Depois do WITH: SELECT loja, dia, valor FROM numeradas WHERE posicao = 1;

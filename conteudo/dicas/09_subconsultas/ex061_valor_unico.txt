@@ -1,0 +1,5 @@
+No WHERE, o banco olha uma linha por vez, e não sabe a média de todas.
+~
+Calcule a média em outra consulta, entre parênteses.
+~
+A última linha fica: WHERE preco > (SELECT AVG(preco) FROM produtos);

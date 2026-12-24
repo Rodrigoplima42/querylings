@@ -1,0 +1,5 @@
+Ana e Carla aparecem mais de uma vez.
+~
+Está saindo uma linha para cada pedido. O grupo deveria ser outro.
+~
+Troque p.id por c.id no GROUP BY.

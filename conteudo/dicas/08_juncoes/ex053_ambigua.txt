@@ -1,0 +1,5 @@
+As duas tabelas têm uma coluna nome, e o banco não sabe qual usar.
+~
+Os apelidos são f e d. Escreva o certo antes de cada nome, com um ponto.
+~
+A primeira linha fica: SELECT f.nome AS funcionario, d.nome AS departamento

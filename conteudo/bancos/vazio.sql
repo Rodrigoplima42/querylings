@@ -1,0 +1,1 @@
+-- Nenhuma tabela: o exercício cria as suas.

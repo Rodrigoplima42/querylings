@@ -1,0 +1,5 @@
+O resultado foi 0: o banco tentou somar textos como se fossem números.
+~
+Troque cada + por ||.
+~
+A primeira linha fica: SELECT nome || ', de ' || cidade AS cliente

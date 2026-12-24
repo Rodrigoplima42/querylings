@@ -1,0 +1,5 @@
+Quantos produtos já apareceram na primeira página?
+~
+O OFFSET conta linhas, e não páginas.
+~
+A última linha fica: LIMIT 3 OFFSET 3;

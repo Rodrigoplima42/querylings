@@ -1,0 +1,5 @@
+Leia a primeira palavra do comando com calma.
+~
+Falta uma letra em SELECT.
+~
+A linha certa é: SELECT 'Olá, banco!' AS mensagem;

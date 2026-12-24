@@ -1,0 +1,28 @@
+A ordem das partes da consulta
+
+As partes de uma consulta têm lugar fixo: SELECT, FROM, WHERE, GROUP BY,
+HAVING, ORDER BY, LIMIT. Nem todas aparecem sempre, mas as que aparecem
+seguem essa ordem.
+
+O LIMIT vem no fim porque corta o que já está pronto. Primeiro o banco
+ordena, depois entrega só o começo da lista.
+
+    -- jogos (nome, pontos)
+    --   Lia | 30
+    --   Rui | 80
+    --   Bia | 55
+    SELECT nome FROM jogos ORDER BY pontos DESC LIMIT 2;
+    -- Rui
+    -- Bia
+
+ORDER BY com LIMIT responde a todas as perguntas do tipo "os três mais". Sem
+o ORDER BY, o LIMIT devolve quaisquer linhas, e serve apenas para espiar uma
+tabela grande.
+
+Se houver menos linhas do que o limite, vêm todas, sem erro.
+
+Nem todo banco usa essa palavra: o SQL Server usa TOP, e o padrão da
+linguagem é FETCH FIRST.
+
+Onde se erra: o empate no corte. Se o segundo e o terceiro têm os mesmos
+pontos, só um entra, e qual deles depende do desempate.

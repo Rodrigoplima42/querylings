@@ -1,0 +1,24 @@
+Recortando pela posição
+
+Em quase todas as linguagens, a contagem começa em 0. Em SQL, a primeira
+letra é a 1. O SUBSTR recebe o texto, onde começar e quantas letras pegar.
+
+    SELECT SUBSTR('girassol', 1, 4);   -- gira
+    SELECT SUBSTR('girassol', 6);      -- sol
+    SELECT SUBSTR('girassol', -3);     -- sol
+
+Sem o terceiro valor, ele vai até o fim. No SQLite, um começo negativo conta
+a partir do fim do texto.
+
+E a posição 0? Ela não dá erro. É como se houvesse um lugar vazio antes da
+primeira letra, que gasta uma unidade da quantidade:
+
+    SELECT SUBSTR('girassol', 0, 4);   -- gir
+
+Recortar por posição só é seguro quando o formato é fixo, como em um CEP ou
+em uma data. Para achar onde está um sinal, há o INSTR:
+
+    SELECT INSTR('bia@exemplo.com', '@');   -- 4
+
+Onde se erra: ler o terceiro valor como a posição final. Ele é uma
+quantidade: SUBSTR(t, 3, 2) pega duas letras a partir da terceira.
