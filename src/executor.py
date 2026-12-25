@@ -16,7 +16,7 @@ LIMITE_SEGUNDOS = 5
 
 # Memória em KB e tempo de processador em segundos. O segundo só serve para o caso de o querylings
 # ser morto e deixar para trás uma consulta que não termina.
-COM_LIMITES = 'ulimit -v 1500000 -t 20; exec "$0" "$@"'
+COM_LIMITES = 'ulimit -v 1500000; ulimit -t 20; exec "$0" "$@"'
 
 
 class Situacao(Enum):
