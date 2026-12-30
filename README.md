@@ -20,6 +20,8 @@ Precisa do Python 3.12 ou mais novo, que já vem na maioria das distribuições 
 já traz o banco de dados usado aqui, o SQLite (3.39 ou mais novo). Não há mais
 nada para instalar.
 
+**Para ler ou imprimir:** a teoria deste curso também está em uma [apostila em PDF](https://github.com/Rodrigoplima42/buglings-curse/blob/main/pdf/apostila-sql.pdf), com desenhos. A numeração é a mesma dos exercícios.
+
 ## Como usar
 
 ```sh
